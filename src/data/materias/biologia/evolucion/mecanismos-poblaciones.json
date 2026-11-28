@@ -358,13 +358,15 @@
         {
           "titulo": "Cinco condiciones",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "👥", "titulo": "Población grande", "texto": "Sin deriva." },
-              { "icono": "🧬", "titulo": "Sin mutación", "texto": "No aparecen alelos nuevos." },
-              { "icono": "🚫", "titulo": "Sin migración", "texto": "No hay flujo génico." },
-              { "icono": "🎲", "titulo": "Al azar", "texto": "Nadie elige pareja." },
-              { "icono": "⚖️", "titulo": "Sin selección", "texto": "Todos sobreviven igual." }
+            "tipo": "escena",
+            "id": "hardy-weinberg",
+            "fases": [
+              { "id": "equilibrio", "nombre": "Equilibrio", "texto": "Si se cumplen las cinco condiciones, p y q no cambian." },
+              { "id": "deriva", "nombre": "Población grande", "texto": "En una población pequeña el azar cambia las frecuencias (deriva)." },
+              { "id": "mutacion", "nombre": "Sin mutación", "texto": "Una mutación agrega alelos nuevos." },
+              { "id": "migracion", "nombre": "Sin migración", "texto": "Los que llegan traen sus alelos (flujo génico)." },
+              { "id": "azar", "nombre": "Cruces al azar", "texto": "Si se eligen parejas, cambian los genotipos." },
+              { "id": "seleccion", "nombre": "Sin selección", "texto": "Si unos sobreviven más, sus alelos aumentan." }
             ]
           }
         },

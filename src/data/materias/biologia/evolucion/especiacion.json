@@ -107,13 +107,14 @@
         {
           "titulo": "Antes de la fecundación",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🏞️", "titulo": "De hábitat", "texto": "Viven en lugares distintos." },
-              { "icono": "📅", "titulo": "Temporal", "texto": "Se reproducen en épocas distintas." },
-              { "icono": "🎶", "titulo": "De conducta", "texto": "Cantos y cortejos diferentes." },
-              { "icono": "🔑", "titulo": "Mecánica", "texto": "Los órganos no encajan." },
-              { "icono": "🧫", "titulo": "Gamética", "texto": "Óvulo y espermatozoide no se reconocen." }
+            "tipo": "escena",
+            "id": "barreras-reproductivas",
+            "fases": [
+              { "id": "habitat", "nombre": "De hábitat", "texto": "Viven en lugares distintos." },
+              { "id": "temporal", "nombre": "Temporal", "texto": "Se reproducen en épocas distintas." },
+              { "id": "conducta", "nombre": "De conducta", "texto": "Cantos y cortejos diferentes." },
+              { "id": "mecanica", "nombre": "Mecánica", "texto": "Los órganos no encajan." },
+              { "id": "gametica", "nombre": "Gamética", "texto": "Óvulo y espermatozoide no se reconocen." }
             ]
           }
         },

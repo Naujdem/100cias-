@@ -4,6 +4,8 @@ import { perezoso } from '../../lib/perezoso.ts'
 
 const A = (n: string) => perezoso(() => import('./EscenasAmbienteVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
 
+const B = (n: string) => perezoso(() => import('./EscenasCuerpoVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
+
 export const ESCENAS_VIVAS: Record<string, ComponentType<{ fase: string }>> = {
   'huella-hidrica': A('EscenaHuellaHidrica'),
   'viaje-atomo': A('EscenaViajeAtomo'),
@@ -21,4 +23,15 @@ export const ESCENAS_VIVAS: Record<string, ComponentType<{ fase: string }>> = {
   'economia-circular': A('EscenaEconomiaCircular'),
   'conservar-suelo': A('EscenaConservarSuelo'),
   'tres-patas': A('EscenaTresPatas'),
+  'etiqueta-alimento': B('EscenaEtiqueta'),
+  'prevenir-casa': B('EscenaPrevenir'),
+  'plato-nutrientes': B('EscenaPlatoNutrientes'),
+  'grande-pequeno': B('EscenaGrandePequeno'),
+  crecer: B('EscenaCrecer'),
+  'mensajes-cuerpo': B('EscenaMensajesCuerpo'),
+  'barreras-cuerpo': B('EscenaBarreras'),
+  'fallas-inmune': B('EscenaFallasInmune'),
+  'barreras-reproductivas': B('EscenaBarrerasReproductivas'),
+  'hardy-weinberg': B('EscenaHardyWeinberg'),
+  'probabilidad-cruce': B('EscenaProbabilidadCruce'),
 }

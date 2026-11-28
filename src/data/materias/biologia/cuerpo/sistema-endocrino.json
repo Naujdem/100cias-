@@ -376,11 +376,12 @@
         {
           "titulo": "Tres hormonas que te cambian",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "📏", "titulo": "Crecimiento", "texto": "Hipófisis; sobre todo al dormir." },
-              { "icono": "🦋", "titulo": "Tiroides", "texto": "Metabolismo y desarrollo." },
-              { "icono": "🌱", "titulo": "Sexuales", "texto": "Los cambios de la pubertad." }
+            "tipo": "escena",
+            "id": "crecer",
+            "fases": [
+              { "id": "hipofisis", "nombre": "Crecimiento", "texto": "La hipófisis suelta la hormona del crecimiento, sobre todo al dormir." },
+              { "id": "tiroides", "nombre": "Tiroides", "texto": "Regula el metabolismo y el desarrollo." },
+              { "id": "pubertad", "nombre": "Sexuales", "texto": "Traen los cambios de la pubertad y el estirón." }
             ]
           }
         },
@@ -442,9 +443,12 @@
         {
           "titulo": "Dos formas de mandar mensajes",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "⚡", "titulo": "Nervioso", "puntos": ["Impulsos por los nervios.", "Milisegundos.", "A un lugar preciso; dura poco."] },
-            "der": { "icono": "🧪", "titulo": "Endocrino", "puntos": ["Hormonas por la sangre.", "Minutos a años.", "A todo el cuerpo; dura más."] }
+            "tipo": "escena",
+            "id": "mensajes-cuerpo",
+            "fases": [
+              { "id": "nervioso", "nombre": "Nervioso", "texto": "Impulsos por los nervios, en milisegundos, a un lugar preciso; dura poco." },
+              { "id": "endocrino", "nombre": "Endocrino", "texto": "Hormonas por la sangre, de minutos a años, a todo el cuerpo; dura más." }
+            ]
           },
           "atajo": { "texto": "Más sobre esto: sistema nervioso", "tema": "sistema-nervioso" }
         },

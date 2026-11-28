@@ -279,11 +279,13 @@
         {
           "titulo": "Los sellos de advertencia",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "⬛", "titulo": "EXCESO EN AZÚCARES", "texto": "Gaseosas, galletas, cereales azucarados." },
-              { "icono": "⬛", "titulo": "EXCESO EN SODIO", "texto": "Sopas de paquete, embutidos, pasabocas." },
-              { "icono": "⬛", "titulo": "EXCESO EN GRASAS", "texto": "Saturadas o trans: frituras de paquete." }
+            "tipo": "escena",
+            "id": "etiqueta-alimento",
+            "fases": [
+              { "id": "frente", "nombre": "El paquete", "texto": "Los sellos negros avisan lo que el producto tiene de más." },
+              { "id": "azucares", "nombre": "Exceso en azúcares", "texto": "Gaseosas, galletas y cereales azucarados." },
+              { "id": "sodio", "nombre": "Exceso en sodio", "texto": "Sopas de paquete, embutidos y pasabocas." },
+              { "id": "grasas", "nombre": "Exceso en grasas", "texto": "Saturadas o trans: frituras de paquete." }
             ]
           }
         },
@@ -293,7 +295,14 @@
             "Va de lo que más tiene a lo que menos tiene.",
             "Si el azúcar está entre los primeros, tiene mucha."
           ],
-          "visual": { "tipo": "cifra", "icono": "🏷️", "valor": "menos sellos", "texto": "es mejor opción" }
+          "visual": {
+            "tipo": "escena",
+            "id": "etiqueta-alimento",
+            "fases": [
+              { "id": "ingredientes", "nombre": "Ingredientes", "texto": "Van de lo que más tiene a lo que menos tiene: si el azúcar está entre los primeros, tiene mucha." },
+              { "id": "frente", "nombre": "Comparar", "texto": "Entre dos productos parecidos, el que tiene menos sellos es mejor opción." }
+            ]
+          }
         }
       ],
       "juego": "sellos-juego",
@@ -350,14 +359,15 @@
         {
           "titulo": "Hábitos que previenen",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🧼", "titulo": "Manos limpias", "texto": "Antes de comer y después del baño." },
-              { "icono": "🔥", "titulo": "Agua segura", "texto": "Hervida o filtrada si no es potable." },
-              { "icono": "👟", "titulo": "Calzado", "texto": "En tierra húmeda y potreros." },
-              { "icono": "🧢", "titulo": "Sol", "texto": "Gorra, ropa y bloqueador." },
-              { "icono": "🪥", "titulo": "Dientes", "texto": "Cepillado después de comer." },
-              { "icono": "💉", "titulo": "Vacunas", "texto": "Carné al día." }
+            "tipo": "escena",
+            "id": "prevenir-casa",
+            "fases": [
+              { "id": "manos", "nombre": "Manos limpias", "texto": "Con jabón antes de comer y después del baño." },
+              { "id": "agua", "nombre": "Agua segura", "texto": "Hervida o filtrada si no es potable." },
+              { "id": "calzado", "nombre": "Calzado", "texto": "En tierra húmeda y potreros: evita parásitos que entran por la piel." },
+              { "id": "sol", "nombre": "Sol", "texto": "Gorra, ropa y bloqueador." },
+              { "id": "dientes", "nombre": "Dientes", "texto": "Cepillado después de comer." },
+              { "id": "vacunas", "nombre": "Vacunas", "texto": "El carné al día." }
             ]
           },
           "atajo": { "texto": "Más sobre esto: las vacunas", "tema": "sistema-inmune", "bloque": "vacunas" }
