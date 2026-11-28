@@ -223,13 +223,14 @@
         {
           "titulo": "El beneficio, paso a paso",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🪣", "titulo": "Tanque", "texto": "Flotan las vanas: densidad." },
-              { "icono": "⚙️", "titulo": "Despulpado", "texto": "Se quita la pulpa." },
-              { "icono": "🕸️", "titulo": "Zaranda", "texto": "Pasa el grano limpio: tamaño." },
-              { "icono": "🚿", "titulo": "Lavado", "texto": "Se retira el flote: densidad." },
-              { "icono": "☀️", "titulo": "Secado", "texto": "El agua se evapora." }
+            "tipo": "escena",
+            "id": "beneficio-cafe",
+            "fases": [
+              { "id": "tanque", "nombre": "Tanque", "texto": "Flotan las vanas: separación por densidad." },
+              { "id": "despulpado", "nombre": "Despulpado", "texto": "Se quita la pulpa." },
+              { "id": "zaranda", "nombre": "Zaranda", "texto": "Pasa el grano limpio: separación por tamaño." },
+              { "id": "lavado", "nombre": "Lavado", "texto": "Se retira el flote: otra vez la densidad." },
+              { "id": "secado", "nombre": "Secado", "texto": "El agua se evapora." }
             ]
           }
         },

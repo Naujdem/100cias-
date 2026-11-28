@@ -179,33 +179,14 @@
         {
           "titulo": "Alcaloides conocidos",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "☕",
-                "titulo": "Cafeína",
-                "texto": "Café, té, cola"
-              },
-              {
-                "icono": "🍫",
-                "titulo": "Teobromina",
-                "texto": "Cacao"
-              },
-              {
-                "icono": "🚬",
-                "titulo": "Nicotina",
-                "texto": "Tabaco: muy adictiva"
-              },
-              {
-                "icono": "🌳",
-                "titulo": "Quinina",
-                "texto": "Quina: contra la malaria"
-              },
-              {
-                "icono": "🌺",
-                "titulo": "Morfina",
-                "texto": "Analgésico con control médico"
-              }
+            "tipo": "escena",
+            "id": "alcaloides",
+            "fases": [
+              { "id": "cafeina", "nombre": "Cafeína", "texto": "Café, té, cola." },
+              { "id": "teobromina", "nombre": "Teobromina", "texto": "Cacao." },
+              { "id": "nicotina", "nombre": "Nicotina", "texto": "Tabaco: muy adictiva." },
+              { "id": "quinina", "nombre": "Quinina", "texto": "Quina: contra la malaria." },
+              { "id": "morfina", "nombre": "Morfina", "texto": "Analgésico con control médico." }
             ]
           }
         },
@@ -407,28 +388,12 @@
         {
           "titulo": "Nitrilos y su familia",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🧤",
-                "titulo": "Acrilonitrilo",
-                "texto": "Guantes de nitrilo y acrílicos"
-              },
-              {
-                "icono": "🧪",
-                "titulo": "Acetonitrilo",
-                "texto": "Solvente de laboratorio"
-              },
-              {
-                "icono": "🍑",
-                "titulo": "Amigdalina",
-                "texto": "Semillas: puede soltar cianuro"
-              },
-              {
-                "icono": "🥔",
-                "titulo": "Yuca amarga",
-                "texto": "Cocinar bien"
-              }
+            "tipo": "escena",
+            "id": "nitrilos",
+            "fases": [
+              { "id": "acrilonitrilo", "nombre": "Acrilonitrilo", "texto": "Guantes de nitrilo y acrílicos." },
+              { "id": "acetonitrilo", "nombre": "Acetonitrilo", "texto": "Solvente de laboratorio." },
+              { "id": "semillas", "nombre": "Amigdalina y yuca amarga", "texto": "Pueden soltar cianuro: hay que cocinar bien." }
             ]
           }
         },

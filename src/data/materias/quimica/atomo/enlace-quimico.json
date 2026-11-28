@@ -682,23 +682,12 @@
         {
           "titulo": "Un solo donador",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🌱",
-                "titulo": "Amonio NH₄⁺",
-                "texto": "El N del NH₃ pone su par libre para el H⁺."
-              },
-              {
-                "icono": "💧",
-                "titulo": "Hidronio H₃O⁺",
-                "texto": "El O del agua acepta un H⁺."
-              },
-              {
-                "icono": "🩸",
-                "titulo": "Hemoglobina",
-                "texto": "El hierro se une con enlaces coordinados."
-              }
+            "tipo": "escena",
+            "id": "enlace-coordinado",
+            "fases": [
+              { "id": "amonio", "nombre": "Amonio NH₄⁺", "texto": "El N del NH₃ pone su par libre para el H⁺." },
+              { "id": "hidronio", "nombre": "Hidronio H₃O⁺", "texto": "El O del agua acepta un H⁺." },
+              { "id": "hemoglobina", "nombre": "Hemoglobina", "texto": "El hierro se une con enlaces coordinados." }
             ]
           },
           "atajo": {

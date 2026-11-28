@@ -268,38 +268,15 @@
         {
           "titulo": "Los números del reciclaje",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "1️⃣",
-                "titulo": "PET",
-                "texto": "Botellas de gaseosa"
-              },
-              {
-                "icono": "2️⃣",
-                "titulo": "PEAD",
-                "texto": "Tarros de champú"
-              },
-              {
-                "icono": "3️⃣",
-                "titulo": "PVC",
-                "texto": "Tubos"
-              },
-              {
-                "icono": "4️⃣",
-                "titulo": "PEBD",
-                "texto": "Bolsas"
-              },
-              {
-                "icono": "5️⃣",
-                "titulo": "PP",
-                "texto": "Tapas y baldes"
-              },
-              {
-                "icono": "6️⃣",
-                "titulo": "PS",
-                "texto": "Icopor"
-              }
+            "tipo": "escena",
+            "id": "codigos-plastico",
+            "fases": [
+              { "id": "pet", "nombre": "1 · PET", "texto": "Botellas de gaseosa." },
+              { "id": "pead", "nombre": "2 · PEAD", "texto": "Tarros de champú." },
+              { "id": "pvc", "nombre": "3 · PVC", "texto": "Tubos." },
+              { "id": "pebd", "nombre": "4 · PEBD", "texto": "Bolsas." },
+              { "id": "pp", "nombre": "5 · PP", "texto": "Tapas y baldes." },
+              { "id": "ps", "nombre": "6 · PS", "texto": "Icopor." }
             ]
           },
           "atajo": {
@@ -310,24 +287,12 @@
         {
           "titulo": "Dos maneras de hacer polímeros",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "➕",
-              "titulo": "Adición",
-              "puntos": [
-                "Se abren dobles enlaces",
-                "No sobra nada",
-                "Polietileno, PVC"
-              ]
-            },
-            "der": {
-              "icono": "💧",
-              "titulo": "Condensación",
-              "puntos": [
-                "Cada unión suelta agua",
-                "PET, nailon"
-              ]
-            }
+            "tipo": "escena",
+            "id": "polimerizacion",
+            "fases": [
+              { "id": "adicion", "nombre": "Adición", "texto": "Se abren dobles enlaces; no sobra nada: polietileno, PVC." },
+              { "id": "condensacion", "nombre": "Condensación", "texto": "Cada unión suelta agua: PET, nailon." }
+            ]
           }
         }
       ],
