@@ -70,11 +70,14 @@
         {
           "titulo": "Tres patas",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🌳", "titulo": "Ambiental", "texto": "Ecosistemas y recursos cuidados." },
-              { "icono": "🤝", "titulo": "Social", "texto": "Equidad, salud, educación, culturas." },
-              { "icono": "💰", "titulo": "Económica", "texto": "Con qué vivir dignamente." }
+            "tipo": "escena",
+            "id": "tres-patas",
+            "fases": [
+              { "id": "banco", "nombre": "Tres patas", "texto": "El desarrollo sostenible se apoya en lo ambiental, lo social y lo económico." },
+              { "id": "ambiental", "nombre": "Ambiental", "texto": "Ecosistemas y recursos cuidados." },
+              { "id": "social", "nombre": "Social", "texto": "Equidad, salud, educación y respeto por las culturas." },
+              { "id": "economica", "nombre": "Económica", "texto": "Con qué vivir dignamente." },
+              { "id": "falta", "nombre": "Si falta una", "texto": "Una mina que da empleo pero contamina el río: le falta una pata y el banco se cae." }
             ]
           }
         }

@@ -2,6 +2,7 @@ import { createElement, type ComponentType } from 'react'
 
 /** Escenas vivas: un dibujo que se transforma según la fase (`fase` = id de la fase en el JSON). */
 import { ESCENAS_ORGANICA } from './organica.ts'
+import { ESCENAS_VIVAS } from './vivas.ts'
 import { perezoso } from '../../lib/perezoso.ts'
 
 const EscenaMitosis = perezoso(() => import('./EscenaMitosis.tsx'))
@@ -328,6 +329,7 @@ const EscenaCicloFosforo = perezoso(() => import('./EscenasCiclos.tsx').then((m)
 
 export const ESCENAS: Record<string, ComponentType<{ fase: string }>> = {
   ...ESCENAS_ORGANICA,
+  ...ESCENAS_VIVAS,
   mitosis: EscenaMitosis,
   meiosis: EscenaMeiosis,
   niveles: EscenaNiveles,

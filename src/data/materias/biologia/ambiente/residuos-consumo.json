@@ -150,13 +150,14 @@
         {
           "titulo": "De la más importante a la menos",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🙅", "titulo": "Rechazar", "texto": "No aceptar lo que no se necesita." },
-              { "icono": "➖", "titulo": "Reducir", "texto": "Consumir menos, menos empaques." },
-              { "icono": "🔁", "titulo": "Reutilizar", "texto": "Darle otro uso." },
-              { "icono": "🔧", "titulo": "Reparar", "texto": "Arreglar en vez de botar." },
-              { "icono": "♻️", "titulo": "Reciclar", "texto": "Hacer material nuevo: la última opción." }
+            "tipo": "escena",
+            "id": "las-r",
+            "fases": [
+              { "id": "rechazar", "nombre": "Rechazar", "texto": "No aceptar lo que no se necesita." },
+              { "id": "reducir", "nombre": "Reducir", "texto": "Consumir menos y con menos empaques." },
+              { "id": "reutilizar", "nombre": "Reutilizar", "texto": "Darle otro uso." },
+              { "id": "reparar", "nombre": "Reparar", "texto": "Arreglar en vez de botar." },
+              { "id": "reciclar", "nombre": "Reciclar", "texto": "Hacer material nuevo: la última opción." }
             ]
           }
         }
@@ -366,9 +367,12 @@
         {
           "titulo": "Línea o círculo",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "➡️", "titulo": "Lineal", "puntos": ["Extraer", "Fabricar", "Usar", "Botar"] },
-            "der": { "icono": "🔄", "titulo": "Circular", "puntos": ["Diseñar para durar", "Reparar y compartir", "Recuperar materiales", "Volver a fabricar"] }
+            "tipo": "escena",
+            "id": "economia-circular",
+            "fases": [
+              { "id": "lineal", "nombre": "Lineal", "texto": "Extraer, fabricar, usar y botar: todo termina en la basura." },
+              { "id": "circular", "nombre": "Circular", "texto": "Diseñar para durar, compartir, reparar y recuperar los materiales para volver a fabricar." }
+            ]
           }
         }
       ],

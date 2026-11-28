@@ -390,9 +390,13 @@
         {
           "titulo": "Sembrar con la ladera",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "⬇️", "titulo": "A favor de la pendiente", "puntos": ["El agua corre por los surcos", "Se lleva la capa fértil", "Aparecen cárcavas"] },
-            "der": { "icono": "↔️", "titulo": "En curvas de nivel", "puntos": ["Cada surco frena el agua", "El agua se infiltra", "El suelo se queda"] }
+            "tipo": "escena",
+            "id": "conservar-suelo",
+            "fases": [
+              { "id": "pendiente", "nombre": "A favor de la pendiente", "texto": "El agua corre por los surcos, se lleva la capa fértil y aparecen cárcavas." },
+              { "id": "curvas", "nombre": "En curvas de nivel", "texto": "Cada surco frena el agua, el agua se infiltra y el suelo se queda." },
+              { "id": "practicas", "nombre": "Más prácticas", "texto": "Barreras vivas, café con sombrío y abonos orgánicos protegen aún más." }
+            ]
           }
         },
         {

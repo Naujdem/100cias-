@@ -319,12 +319,13 @@
         {
           "titulo": "Agua escondida",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "☕", "titulo": "Una taza de café", "texto": "≈130 litros." },
-              { "icono": "👕", "titulo": "Una camiseta de algodón", "texto": "≈2.500 litros." },
-              { "icono": "🥩", "titulo": "1 kg de carne de res", "texto": "≈15.000 litros." },
-              { "icono": "🚿", "titulo": "Una ducha de 10 minutos", "texto": "≈100 litros." }
+            "tipo": "escena",
+            "id": "huella-hidrica",
+            "fases": [
+              { "id": "cafe", "nombre": "Una taza de café", "texto": "Para cultivar, beneficiar y tostar el café de una taza se usan unos 130 litros de agua." },
+              { "id": "camiseta", "nombre": "Una camiseta", "texto": "Regar el algodón y teñir la tela: unos 2.500 litros por camiseta." },
+              { "id": "carne", "nombre": "1 kg de carne", "texto": "El pasto, el agua que toma la res y su comida: unos 15.000 litros." },
+              { "id": "ducha", "nombre": "Una ducha de 10 minutos", "texto": "Unos 100 litros: aquí sí vemos el agua que gastamos." }
             ]
           }
         },

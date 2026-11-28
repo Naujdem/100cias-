@@ -71,11 +71,12 @@
         {
           "titulo": "Tres tipos de contaminantes",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🧪", "titulo": "Químicos", "texto": "Pesticidas, mercurio, humo." },
-              { "icono": "🦠", "titulo": "Biológicos", "texto": "Microorganismos de las aguas negras." },
-              { "icono": "🔊", "titulo": "Físicos", "texto": "Ruido, calor, luz y plástico." }
+            "tipo": "escena",
+            "id": "tipos-contaminantes",
+            "fases": [
+              { "id": "quimico", "nombre": "Químicos", "texto": "Pesticidas, mercurio, humo: sustancias que envenenan." },
+              { "id": "biologico", "nombre": "Biológicos", "texto": "Microorganismos de las aguas negras que causan enfermedades." },
+              { "id": "fisico", "nombre": "Físicos", "texto": "Ruido, calor, luz y plástico: energía o materiales que dañan." }
             ]
           }
         }
@@ -451,13 +452,14 @@
         {
           "titulo": "¿Cuánto tarda en degradarse?",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🍌", "titulo": "Cáscara de banano", "texto": "Unas semanas." },
-              { "icono": "📰", "titulo": "Periódico", "texto": "Unos meses." },
-              { "icono": "🥫", "titulo": "Lata", "texto": "Decenas de años." },
-              { "icono": "🛍️", "titulo": "Bolsa plástica", "texto": "Cientos de años." },
-              { "icono": "🍾", "titulo": "Botella de vidrio", "texto": "Miles de años." }
+            "tipo": "escena",
+            "id": "degradacion",
+            "fases": [
+              { "id": "semanas", "nombre": "Semanas", "texto": "La cáscara de banano se descompone en unas semanas." },
+              { "id": "meses", "nombre": "Meses", "texto": "El periódico tarda unos meses." },
+              { "id": "decadas", "nombre": "Decenas de años", "texto": "La lata se oxida poco a poco durante decenas de años." },
+              { "id": "siglos", "nombre": "Cientos de años", "texto": "La bolsa plástica dura cientos de años y se rompe en microplásticos." },
+              { "id": "milenios", "nombre": "Miles de años", "texto": "La botella de vidrio dura miles de años… pero se puede reciclar sin fin." }
             ]
           }
         }
