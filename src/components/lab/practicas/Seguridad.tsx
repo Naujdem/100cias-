@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
+import MesaViva from '../MesaViva.tsx'
+import type { Pieza, Uso } from '../MesaViva.tsx'
 
 // Práctica cero (PLAN-LABORATORIOS.md, fase 0.2): minijuego de seguridad en cuatro rondas.
 // 1 Vístete (equipo de protección), 2 Pictogramas GHS, 3 ¿Bien o mal?, 4 ¿A dónde va el residuo?
@@ -204,14 +206,20 @@ function useTeclas(n: number, f: (k: number) => void, activo = true) {
   }, [n, f, activo])
 }
 
+const ICONO_ROPA: Record<string, string> = {
+  'Bata de manga larga': '🥼', 'Gafas de seguridad': '🥽', Guantes: '🧤', 'Zapatos cerrados': '👞', 'Cabello recogido': '🎀',
+  Sandalias: '🩴', Pantaloneta: '🩳', 'Audífonos puestos': '🎧', 'Manillas y anillos colgando': '💍',
+}
+
+/** Ronda 1 en la mesa viva: cada prenda se lleva a la figura para ponérsela, o de la figura al cesto para quitársela. */
 function Ropa({ onFin }: { onFin: (p: number) => void }) {
   const [sel, setSel] = useState<Set<number>>(new Set())
   const [revisado, setRevisado] = useState(false)
   const tiene = (t: string) => sel.has(ROPA.findIndex((r) => r.t === t))
   const p = ROPA.filter((r, k) => r.ok === sel.has(k) && r.ok).length - ROPA.filter((r, k) => !r.ok && sel.has(k)).length
-  return (
-    <div className="grid items-start gap-4 md:grid-cols-[220px_1fr]">
-      <svg viewBox="0 0 120 220" className="mx-auto w-44" role="img" aria-label="Estudiante">
+  const cambiar = (k: number, on: boolean) => setSel((s) => { const n = new Set(s); if (on) n.add(k); else n.delete(k); return n })
+  const figura = (
+    <g transform="scale(1.6) translate(-60 -110)">
         {tiene('Cabello recogido') ? <circle cx="60" cy="18" r="10" fill="#3b2a18" /> : <path d="M40 30 Q40 6 60 6 Q80 6 80 30 L84 60 H36 Z" fill="#3b2a18" />}
         <circle cx="60" cy="32" r="16" fill="#d9a77a" />
         {tiene('Gafas de seguridad') && <rect x="44" y="26" width="32" height="10" rx="4" fill="rgba(140,200,240,0.7)" stroke="#333" strokeWidth="2" />}
@@ -240,29 +248,63 @@ function Ropa({ onFin }: { onFin: (p: number) => void }) {
           </>
         )}
         {tiene('Audífonos puestos') && <path d="M42 30 Q60 0 78 30" fill="none" stroke="#222" strokeWidth="4" />}
-      </svg>
-      <div>
-        <p className="font-semibold">Elige lo que debes llevar puesto en el laboratorio.</p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          {ROPA.map((r, k) => {
-            const on = sel.has(k)
-            const color = revisado ? (r.ok ? (on ? 'border-[#2e7d5a] bg-[#eaf5ee]' : 'border-[#c8781e] bg-[#fff6e8]') : on ? 'border-[#b5462c] bg-[#fbeee9]' : '') : on ? 'border-[var(--acento)] bg-[var(--fondo)]' : ''
-            return (
-              <button key={r.t} type="button" disabled={revisado} onClick={() => setSel((s) => { const n = new Set(s); if (n.has(k)) n.delete(k); else n.add(k); return n })} className={`min-h-10 rounded-full border border-[var(--linea)] px-3 text-sm font-semibold ${color}`}>
-                {on ? '✔ ' : ''}{r.t}
-              </button>
-            )
-          })}
-        </div>
-        {!revisado ? (
-          <button type="button" onClick={() => setRevisado(true)} className="mt-4 min-h-10 rounded-full bg-[var(--acento)] px-5 text-sm font-semibold text-white">Revisar</button>
-        ) : (
-          <div className="mt-4 text-sm">
-            <p>Verde: bien elegido. Naranja: te faltó. Rojo: no va en el laboratorio (sandalias y pantaloneta dejan la piel expuesta; los audífonos no te dejan oír una alerta; las manillas se enganchan o caen en los reactivos).</p>
-            <button type="button" onClick={() => onFin(Math.max(0, p))} className="mt-3 min-h-10 rounded-full bg-[var(--acento)] px-5 font-semibold text-white">Siguiente ronda</button>
-          </div>
-        )}
+      </g>
+  )
+  const piezas: Pieza[] = [
+    { id: 'figura', nombre: 'Estudiante', x: 190, y: 215, ancho: 200, alto: 360, dibujo: figura },
+    {
+      id: 'cesto', nombre: 'Cesto (quitarse)', x: 380, y: 360, ancho: 110, alto: 90,
+      dibujo: (
+        <g>
+          <path d="M-45 -25 H45 L35 35 H-35 Z" fill="#c9a46a" stroke="#8a6a3a" strokeWidth="3" />
+          <text y="8" textAnchor="middle" fontSize="15" fontWeight="700" fill="#5a4220">Quitar</text>
+        </g>
+      ),
+    },
+    ...ROPA.map((r, k): Pieza => {
+      const on = sel.has(k)
+      return {
+        id: `r${k}`, nombre: r.t, x: 520 + (k % 3) * 165, y: 75 + Math.floor(k / 3) * 125, ancho: 150, alto: 105, tomable: !revisado,
+        dibujo: (
+          <g opacity={on ? 0.45 : 1}>
+            <rect x="-70" y="-48" width="140" height="96" rx="14" fill="#fff" stroke={on ? '#2e7d5a' : '#9aa5b1'} strokeWidth="3" strokeDasharray={on ? '6 4' : undefined} />
+            <text y="2" textAnchor="middle" fontSize="38">{ICONO_ROPA[r.t]}</text>
+            <text y="36" textAnchor="middle" fontSize="12.5" fontWeight="600" fill="#222">{r.t.length > 20 ? r.t.slice(0, 19) + '…' : r.t}</text>
+            {on && <text x="52" y="-28" textAnchor="middle" fontSize="18" fill="#2e7d5a">✔</text>}
+          </g>
+        ),
+      }
+    }),
+  ]
+  const destinos = (de: string) => (de.startsWith('r') ? [sel.has(Number(de.slice(1))) ? 'cesto' : 'figura'] : [])
+  const soltar = (de: string, en: string): Uso | string => {
+    const k = Number(de.slice(1))
+    const on = sel.has(k)
+    if (en === 'figura') return on ? 'Ya lo tiene puesto: para quitarlo, llévalo al cesto.' : { anim: 'poner', hecho: () => cambiar(k, true) }
+    if (en === 'cesto') return on ? { anim: 'poner', hecho: () => cambiar(k, false) } : 'No lo tiene puesto.'
+    return 'Lleva la prenda a la figura para ponérsela.'
+  }
+  return (
+    <div>
+      <p className="font-semibold">Vístete para el laboratorio: lleva a la figura lo que debes tener puesto. Si te equivocas, llévalo al cesto.</p>
+      <div className="mt-3">
+        <MesaViva alto={420} piezas={piezas} destinos={destinos} soltar={soltar} ayuda="Toca una prenda y luego la figura (o arrástrala). Teclado: ←/→, Enter, Esc." />
       </div>
+      {!revisado ? (
+        <button type="button" onClick={() => setRevisado(true)} className="mt-4 min-h-10 rounded-full bg-[var(--acento)] px-5 text-sm font-semibold text-white">Revisar</button>
+      ) : (
+        <div className="mt-4 text-sm">
+          <ul className="mb-2 flex flex-wrap gap-2">
+            {ROPA.map((r, k) => {
+              const on = sel.has(k)
+              const [c, txt] = r.ok ? (on ? ['border-[#2e7d5a] bg-[#eaf5ee]', '✔'] : ['border-[#c8781e] bg-[#fff6e8]', 'te faltó']) : on ? ['border-[#b5462c] bg-[#fbeee9]', 'no va'] : ['', '']
+              return c ? <li key={r.t} className={`rounded-full border px-3 py-1 font-semibold ${c}`}>{r.t}: {txt}</li> : null
+            })}
+          </ul>
+          <p>Verde: bien elegido. Naranja: te faltó. Rojo: no va en el laboratorio (sandalias y pantaloneta dejan la piel expuesta; los audífonos no te dejan oír una alerta; las manillas se enganchan o caen en los reactivos).</p>
+          <button type="button" onClick={() => onFin(Math.max(0, p))} className="mt-3 min-h-10 rounded-full bg-[var(--acento)] px-5 font-semibold text-white">Siguiente ronda</button>
+        </div>
+      )}
     </div>
   )
 }

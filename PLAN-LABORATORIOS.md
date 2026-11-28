@@ -68,7 +68,7 @@ Química:
 13. ~~Mezclas y separación~~ ✅ (18 nov 2026: imán y agua al vaso; el vaso se vierte en el tamiz, el embudo con filtro, el embudo de decantación, la estufa o el destilador; cromatografía con marcador a la tira, tira al vaso de agua o alcohol y tiempo real 1 s = 1 min).
 14. ~~Conservación de la masa~~ ✅ (18 nov 2026: vinagre de a 25 mL y bicarbonato de a 1 g al papelito o al globo; recipiente y papelito a la balanza; globo o tapa a la botella; levantar el globo soltándolo otra vez; si se tapa tarde se escapa gas (tiempo real); la balanza se toca para anotar antes y después).
 
-Se quedan como están (son quices o tablas): Seguridad (preguntas; solo «Vístete» podría pasar a arrastrar la ropa a la figura), Reconoce tu material, Calidad del agua y del suelo.
+Se quedan como están (son quices o tablas): Seguridad (preguntas), Reconoce tu material, Calidad del agua y del suelo. ✅ «Vístete» (ronda 1 de Seguridad) pasó a la mesa viva el 28 nov 2026: cada prenda se lleva a la figura para ponérsela o al cesto para quitársela. **Con esto no quedan prácticas por convertir.**
 
 Prácticas nuevas hechas con la regla: ✅ Ensayo a la llama (18 nov 2026: mechero que se enciende tocándolo, asa al HCl para limpiar, a la sal y a la llama; el color dura 6 s reales y deja restos si no se limpia; muestra desconocida; espectroscopio desde 9°; cobalto y mezcla Na+K en 11°).
 ✅ Tipos de reacción (18 nov 2026: lija al clavo; hierro, zinc y cobre a vasos de CuSO₄ con tiempo real 1 s = 1 min; goteros a cuatro tubos con ocho parejas de precipitado; electrólisis con agua, bicarbonato y batería que se toca, gases 2:1 probados con fósforo y astilla).
