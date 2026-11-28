@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 6 (Sucesión ecológica).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -11,7 +12,7 @@ const ROJO = '#c43c3c'
 const TINTA = '#3a3a3a'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Arbol({ x, y, k = 1, c = '#4f8f4f' }: { x: number; y: number; k?: number; c?: string }) {
   return <g transform={`translate(${x} ${y}) scale(${k})`}><rect x="-5" y="-50" width="10" height="50" fill="#7a5a3a" /><circle cy="-64" r="26" fill={c} /><circle cx="-16" cy="-52" r="16" fill={c} /><circle cx="16" cy="-52" r="16" fill={c} /></g>
@@ -84,7 +85,7 @@ export function EscenaPerturbaciones({ fase }: { fase: string }) {
   const tarjeta = (x: number, ic: string, t: string) => (
     <g key={t}>
       <rect x={x - 54} y="90" width="108" height="110" rx="12" fill="#fff" stroke="#ddd" strokeWidth="2" />
-      <text x={x} y="140" textAnchor="middle" fontSize="32">{ic}</text>
+      <Icono e={String(ic)} x={x} y={140} s={32} />
       <Texto x={x} y={176} t={t} s={10} />
     </g>
   )

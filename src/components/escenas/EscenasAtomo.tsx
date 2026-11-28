@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 2 (átomo), tema 1: historia de los modelos atómicos.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -14,7 +15,7 @@ const ORO = '#d9a520'
 const ROSA = '#f2c6cf'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 const Flecha = ({ id, c = '#888' }: { id: string; c?: string }) => (
   <defs>

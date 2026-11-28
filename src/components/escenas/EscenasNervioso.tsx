@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 6 (Sistema nervioso).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -11,7 +12,7 @@ const AMARILLO = '#e0a020'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -139,7 +140,7 @@ export function EscenaNerReflejo({ fase }: { fase: string }) {
       <path d="M 120 165 Q 140 195 160 165 Q 150 200 140 210 Q 130 200 120 165 Z" fill="#c8a0d8" />
       <T x={140} y={240} t="médula espinal" c={MORADO} s={11} />
       {/* mano y fogón */}
-      <text x="345" y="85" textAnchor="middle" fontSize="28">🔥</text>
+      <Icono e="🔥" x={345} y={85} s={28} />
       <text x="320" y="110" textAnchor="middle" fontSize="34" style={{ transition: suave, transform: i >= 4 ? 'translate(-10px, 50px)' : 'none' }}>✋</text>
       {/* neuronas */}
       <path d="M 320 100 C 280 110 220 120 160 170" fill="none" stroke={VERDE} strokeWidth="4" style={{ transition: suave, opacity: i >= 1 ? 1 : 0.3 }} />

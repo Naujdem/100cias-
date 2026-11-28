@@ -1,4 +1,4 @@
-import { Icono } from './Iconos.tsx'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 8 (Territorio y saberes). Contenido general: cada docente lo completa con los
 // saberes de la comunidad de su colegio.
 
@@ -13,7 +13,7 @@ const MOR = '#8a5aa8'
 const TINTA = '#3a3a3a'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /* ── El territorio: más que tierra ────────────────────────────────────── */

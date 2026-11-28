@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 1, tema 3 (Estados y cambios de estado).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -6,7 +7,7 @@ const ROJO = '#c43c3c'
 const AZUL = '#2f6db3'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 
 /* ── El triángulo de los cambios de estado ────────────────────────────── */
@@ -47,7 +48,7 @@ export function EscenaCicloEstados({ fase }: { fase: string }) {
         return (
           <g key={k} style={{ transition: suave, opacity: si ? 1 : 0.55 }}>
             <circle cx={n.x} cy={n.y} r="36" fill="#fff" stroke={si ? TINTA : '#bbb'} strokeWidth="3" />
-            <text x={n.x} y={n.y + 8} textAnchor="middle" fontSize="28">{n.e}</text>
+            <Icono e={String(n.e)} x={n.x} y={n.y + 8} s={28} />
             <T x={n.x} y={n.y + 54} t={n.n} s={11} />
           </g>
         )

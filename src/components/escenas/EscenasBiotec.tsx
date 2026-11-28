@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del tema 8 del área 2 (Biotecnología).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -13,13 +14,13 @@ const MOR = '#8a5aa8'
 const TINTA = '#3a3a3a'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Tarjeta({ x, y, ic, t, s, w = 84 }: { x: number; y: number; ic: string; t: string; s?: string; w?: number }) {
   return (
     <g>
       <rect x={x - w / 2} y={y} width={w} height="100" rx="12" fill="#fff" stroke="#ddd" strokeWidth="2" />
-      <text x={x} y={y + 40} textAnchor="middle" fontSize="26">{ic}</text>
+      <Icono e={String(ic)} x={x} y={y + 40} s={26} />
       <Texto x={x} y={y + 66} t={t} s={10} />
       {s && <Texto x={x} y={y + 82} t={s} s={9} peso={600} />}
     </g>

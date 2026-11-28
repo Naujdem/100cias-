@@ -1,5 +1,6 @@
 // Escenas vivas del tema 7 del área 2 (Mutaciones y variación).
 import { COLOR_BASE } from './EscenasAdn.tsx'
+import { Icono, conIcono } from './Iconos.tsx'
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
 const ver = (si: boolean, mover = 'none', quieto = 'none') => ({ transition: suave, opacity: si ? 1 : 0, transform: si ? mover : quieto })
@@ -12,7 +13,7 @@ const MOR = '#8a5aa8'
 const TINTA = '#3a3a3a'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Letra({ x, y, b, w = 22, h = 24, marca = false }: { x: number; y: number; b: string; w?: number; h?: number; marca?: boolean }) {
   return (
@@ -44,7 +45,7 @@ export function EscenaQueEsMutacion({ fase }: { fase: string }) {
         {[['🔁', 'Errores de copia', 'que se escapan'], ['☀️', 'Radiación', 'luz UV, rayos X'], ['🚬', 'Sustancias', 'humo de tabaco'], ['🦠', 'Algunos virus', '']].map(([ic, t, s], k) => (
           <g key={t}>
             <rect x={16 + k * 94} y="116" width="86" height="104" rx="12" fill="#fff" stroke="#ddd" strokeWidth="2" />
-            <text x={59 + k * 94} y="156" textAnchor="middle" fontSize="26">{ic}</text>
+            <Icono e={String(ic)} x={59 + k * 94} y={156} s={26} />
             <Texto x={59 + k * 94} y={184} t={t} s={10} />
             <Texto x={59 + k * 94} y={200} t={s} s={9} peso={600} />
           </g>
@@ -153,7 +154,7 @@ export function EscenaFalciforme({ fase }: { fase: string }) {
       <g style={ver(i === 4)}>
         <Texto x={200} y={60} t="Pero tener un solo alelo con la mutación" s={12} />
         <Texto x={200} y={78} t="protege contra la malaria" s={12} />
-        <text x="200" y="160" textAnchor="middle" fontSize="54">🦟</text>
+        <Icono e="🦟" x={200} y={160} s={54} />
         <Texto x={200} y={220} t="Por eso es más común donde hay malaria:" s={11} peso={600} />
         <Texto x={200} y={236} t="una mutación puede ser dañina o útil según el ambiente" c={MOR} s={11} />
       </g>
@@ -279,7 +280,7 @@ export function EscenaVariacion({ fase }: { fase: string }) {
         <Texto x={200} y={258} t="¿De dónde sale tanta variedad?" c={MOR} s={13} />
       </g>
       <g style={ver(i === 1)}>
-        <text x="200" y="120" textAnchor="middle" fontSize="44">🧬</text>
+        <Icono e="🧬" x={200} y={120} s={44} />
         <Texto x={200} y={170} t="1. Mutaciones" c={ROJO} s={15} />
         <Texto x={200} y={192} t="Crean alelos nuevos que antes no existían" s={12} />
       </g>

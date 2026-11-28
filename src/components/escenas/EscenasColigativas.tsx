@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 4, tema 9 (opcional): propiedades coligativas.
 
 const suave = 'all 1.1s cubic-bezier(.45,.05,.25,1)'
@@ -12,7 +13,7 @@ const AGUA = '#d7eaf7'
 const O = '#e2685c'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /* ── Raoult: el soluto estorba en la superficie ───────────────────────── */

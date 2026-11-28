@@ -1,5 +1,6 @@
 // Escenas vivas de Química orgánica, tema 3: alcanos.
 import { Molecula, construir, cadena, MOLS, Lienzo, T, ver, idx, Zigzag, ROJO, AZUL, VERDE, TINTA } from './Molecula.tsx'
+import { Icono } from './Iconos.tsx'
 
 const CO = ['biogas', 'cilindro', 'gasolina', 'vela']
 
@@ -8,7 +9,7 @@ export function EscenaAlcCocina({ fase }: { fase: string }) {
   return (
     <Lienzo etiqueta={`Alcanos en la vida diaria: ${fase}`}>
       <g style={ver(i === 0)}>
-        <text x="90" y="150" fontSize="56" textAnchor="middle">🐄</text>
+        <Icono e="🐄" x={90} y={150} s={56} />
         <path d="M150 150 q30 -40 60 0" fill="none" stroke="#8b6b3a" strokeWidth="4" />
         <ellipse cx="250" cy="160" rx="55" ry="30" fill="#c9b18a" stroke={TINTA} strokeWidth="2" />
         <T x={250} y={165} t="biodigestor" s={11} />

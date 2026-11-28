@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 5 (Poblaciones): densidad, crecimiento y depredador–presa.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -12,7 +13,7 @@ const MOR = '#8a5aa8'
 const TINTA = '#3a3a3a'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /* ── Tamaño y densidad ────────────────────────────────────────────────── */
@@ -91,8 +92,8 @@ export function EscenaDepredadorPresa({ fase }: { fase: string }) {
     <svg viewBox="0 0 400 300" role="img" aria-label={`Depredador y presa: ${fase}`} className="h-full w-full">
       {fondo('#f2f5ee')}
       <Texto x={200} y={30} t={['Hay muchos conejos de monte', '…así que los zorros tienen comida y aumentan', '…se comen tantos conejos que estos disminuyen', '…y sin comida, los zorros también bajan', 'Y vuelve a empezar: un ciclo'][i]} s={12} />
-      {Array.from({ length: 9 }, (_, k) => <text key={`p${k}`} x={50 + (k % 3) * 46} y={100 + Math.floor(k / 3) * 50} fontSize="32" style={{ transition: 'opacity 0.6s', opacity: k < n[0] ? 1 : 0.1 }}>🐇</text>)}
-      {Array.from({ length: 6 }, (_, k) => <text key={`d${k}`} x={250 + (k % 3) * 46} y={110 + Math.floor(k / 3) * 60} fontSize="34" style={{ transition: 'opacity 0.6s', opacity: k < n[1] ? 1 : 0.1 }}>🦊</text>)}
+      {Array.from({ length: 9 }, (_, k) => <g key={`p${k}`} style={{ transition: 'opacity 0.6s', opacity: k < n[0] ? 1 : 0.1 }}><Icono e="🐇" x={50 + (k % 3) * 46 + (32) / 2} y={100 + Math.floor(k / 3) * 50} s={32} /></g>)}
+      {Array.from({ length: 6 }, (_, k) => <g key={`d${k}`} style={{ transition: 'opacity 0.6s', opacity: k < n[1] ? 1 : 0.1 }}><Icono e="🦊" x={250 + (k % 3) * 46 + (34) / 2} y={110 + Math.floor(k / 3) * 60} s={34} /></g>)}
       <Texto x={110} y={270} t="presas" c={VERDE} s={12} /><Texto x={300} y={270} t="depredadores" c={ROJO} s={12} />
     </svg>
   )

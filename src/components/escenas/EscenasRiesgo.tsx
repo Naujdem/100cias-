@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 5, tema 8 (Gestión del riesgo).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease'
@@ -8,7 +9,7 @@ const VERDE = '#3f9a5a'
 const AZUL = '#2f7fc1'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -108,7 +109,7 @@ export function EscenaEvacuacion({ fase }: { fase: string }) {
         const [x, y] = pos(k)
         return <circle key={k} cx={x} cy={y} r="7" fill={i === 3 ? VERDE : '#e0a800'} stroke="#fff" strokeWidth="2" style={{ transition: 'all 1.1s cubic-bezier(.45,.05,.25,1)' }} />
       })}
-      <Ver si={i === 0}><text x="125" y="70" textAnchor="middle" fontSize="30">🔔</text></Ver>
+      <Ver si={i === 0}><Icono e="🔔" x={125} y={70} s={30} /></Ver>
       <Ver si={i === 3}><T x={335} y={275} t="8 de 8 ✓" c={VERDE} s={14} /></Ver>
       <T x={200} y={36} t={['Suena la alarma', 'Salen por la ruta: no correr, no gritar, no empujar', 'Se reúnen en un lugar abierto y seguro', 'El docente cuenta: ¿falta alguien?'][i]} s={12} />
     </svg>

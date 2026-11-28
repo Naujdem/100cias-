@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 4 (Excreción).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -10,7 +11,7 @@ const AMARILLO = '#d9b030'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -116,7 +117,7 @@ export function EscenaExcNefrona({ fase }: { fase: string }) {
       </Ver>
       <Ver si={i === 2}>
         {[[205, 160, '🍬'], [215, 200, '💧'], [290, 170, '🧂'], [285, 210, '💧']].map(([x, y, e], k) => (
-          <text key={k} x={x as number} y={y as number} fontSize="14" textAnchor="middle">{e}</text>
+          <Icono key={k} e={String(e)} x={x as number} y={y as number} s={14} />
         ))}
         <T x={200} y={30} t="Reabsorción: vuelve a la sangre lo que sirve" c={VERDE} s={12} />
         <T x={200} y={46} t="toda la glucosa, casi toda el agua y muchas sales" s={10} peso={600} />

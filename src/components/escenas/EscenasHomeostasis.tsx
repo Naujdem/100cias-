@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 1 (Homeostasis: el cuerpo se regula).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -9,7 +10,7 @@ const VERDE = '#3f9a5a'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -52,7 +53,7 @@ export function EscenaHomeoEquilibrio({ fase }: { fase: string }) {
       <path d={plano} fill="none" stroke={ROJO} strokeWidth="4" strokeLinecap="round" />
       <Ver si={i >= 1}>
         <path d={baja} fill="none" stroke={ROJO} strokeWidth="4" strokeLinecap="round" />
-        <text x="180" y="85" textAnchor="middle" fontSize="26">🥶</text>
+        <Icono e="🥶" x={180} y={85} s={26} />
         <T x={180} y={60} t="sale al frío" c={AZUL} s={11} />
       </Ver>
       <Ver si={i >= 2}>
@@ -108,7 +109,7 @@ export function EscenaHomeoAsa({ fase }: { fase: string }) {
         return (
           <g key={k} style={{ transition: suave, opacity: on ? 1 : 0.25 }}>
             <circle cx={n.x} cy={n.y} r="26" fill="#fff" stroke={on ? AZUL : '#bbb'} strokeWidth="3" />
-            <text x={n.x} y={n.y + 9} textAnchor="middle" fontSize="24">{ic}</text>
+            <Icono e={String(ic)} x={n.x} y={n.y + 9} s={24} />
             <T x={n.x} y={n.y - 32} t={n.n} s={11} />
             {!pos && i === k && <T x={n.x} y={n.y + 44} t={n.d} c={AZUL} s={10} peso={700} />}
           </g>
@@ -153,9 +154,9 @@ export function EscenaHomeoTemperatura({ fase }: { fase: string }) {
         <T x={312} y={60} t="37 °C" c={ROJO} s={13} />
       </g>
       <Ver si={i === 3}>
-        <text x="300" y="80" textAnchor="middle" fontSize="40">☀️</text>
+        <Icono e="☀️" x={300} y={80} s={40} />
         <ellipse cx="280" cy="235" rx="70" ry="18" fill="#9a8f80" />
-        <text x="280" y="225" textAnchor="middle" fontSize="44">🦎</text>
+        <Icono e="🦎" x={280} y={225} s={44} />
         <T x={280} y={270} t="la lagartija se calienta con el sol" c={TINTA} s={12} />
         <T x={200} y={40} t="ectotermo: su temperatura depende del ambiente" c={AZUL} s={12} />
       </Ver>
@@ -182,16 +183,16 @@ export function EscenaHomeoAgua({ fase }: { fase: string }) {
       <T x={200} y={265} t={nivel > 0.6 ? 'agua del cuerpo: estable' : 'falta agua'} c={nivel > 0.6 ? VERDE : ROJO} s={12} />
       <Ver si={i >= 0}>
         <T x={70} y={90} t="ENTRA" c={AZUL} s={13} />
-        <text x="70" y="130" textAnchor="middle" fontSize="26">🥤</text>
-        <text x="70" y="170" textAnchor="middle" fontSize="26">🍉</text>
+        <Icono e="🥤" x={70} y={130} s={26} />
+        <Icono e="🍉" x={70} y={170} s={26} />
         <T x={70} y={195} t="bebidas y comida" s={10} peso={600} />
         <line x1="100" y1="150" x2="145" y2="150" stroke={AZUL} strokeWidth="4" />
       </Ver>
       <Ver si={i >= 1}>
         <T x={330} y={90} t="SALE" c={ROJO} s={13} />
-        <text x="310" y="125" textAnchor="middle" fontSize="22">💧</text><T x={350} y={122} t="sudor" s={10} peso={600} />
-        <text x="310" y="160" textAnchor="middle" fontSize="22">🌬️</text><T x={350} y={157} t="aliento" s={10} peso={600} />
-        <text x="310" y="195" textAnchor="middle" fontSize="22">🚽</text><T x={350} y={192} t="orina" s={10} peso={600} />
+        <Icono e="💧" x={310} y={125} s={22} /><T x={350} y={122} t="sudor" s={10} peso={600} />
+        <Icono e="🌬️" x={310} y={160} s={22} /><T x={350} y={157} t="aliento" s={10} peso={600} />
+        <Icono e="🚽" x={310} y={195} s={22} /><T x={350} y={192} t="orina" s={10} peso={600} />
         <line x1="255" y1="150" x2="290" y2="150" stroke={ROJO} strokeWidth="4" />
       </Ver>
       <Ver si={fase === 'sed'}>
@@ -225,7 +226,7 @@ export function EscenaHomeoGlucosa({ fase }: { fase: string }) {
       <path d={`M 60 ${yG(90)} H 110`} fill="none" stroke="#b5651d" strokeWidth="4" strokeLinecap="round" />
       <Ver si={i >= 1}>
         <path d={`M 110 ${yG(90)} C 130 ${yG(90)} 140 ${yG(150)} 160 ${yG(150)}`} fill="none" stroke="#b5651d" strokeWidth="4" strokeLinecap="round" />
-        <text x="125" y="50" textAnchor="middle" fontSize="24">🍚</text>
+        <Icono e="🍚" x={125} y={50} s={24} />
         <T x={160} y={yG(150) - 10} t="sube después de comer" c={ROJO} s={10} />
       </Ver>
       <Ver si={i >= 2}>
@@ -276,7 +277,7 @@ export function EscenaHomeoSistemas({ fase }: { fase: string }) {
           <g key={s.n} style={{ transition: suave, opacity: on ? 1 : 0.25 }}>
             <line x1={s.x < 200 ? s.x + 28 : s.x - 28} y1={s.y} x2={s.x < 200 ? 165 : 235} y2={Math.min(240, Math.max(90, s.y + 20))} stroke={on ? AZUL : '#ccc'} strokeWidth="2" strokeDasharray="4 4" />
             <circle cx={s.x} cy={s.y} r="24" fill="#fff" stroke={on ? AZUL : '#ccc'} strokeWidth="3" />
-            <text x={s.x} y={s.y + 8} textAnchor="middle" fontSize="22">{s.ic}</text>
+            <Icono e={String(s.ic)} x={s.x} y={s.y + 8} s={22} />
             <T x={s.x} y={s.y + 38} t={s.n} s={10} />
           </g>
         )

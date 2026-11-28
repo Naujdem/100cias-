@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 3 (Respiración y circulación).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease, d 1s ease'
@@ -9,7 +10,7 @@ const VERDE = '#3f9a5a'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -208,7 +209,7 @@ export function EscenaRespAnimales({ fase }: { fase: string }) {
   return (
     <svg viewBox="0 0 400 300" role="img" aria-label={`${n}: ${d}`} className="h-full w-full">
       <rect x="-1500" y="-1500" width="3400" height="3300" fill={f === 'pez' ? '#dbeaf5' : FONDO} style={{ transition: suave }} />
-      <text x="200" y="130" textAnchor="middle" fontSize="90">{ic}</text>
+      <Icono e={String(ic)} x={200} y={130} s={90} />
       <Ver si={f === 'pez'}>
         {[0, 1, 2, 3].map((k) => <path key={k} d={`M ${150 + k * 6} ${110 + k * 3} q 8 12 0 24`} fill="none" stroke={ROJO} strokeWidth="3" />)}
         {[0, 1, 2].map((k) => <circle key={k} cx={290 + k * 22} cy={90 - k * 18} r="6" fill="none" stroke={AZUL} strokeWidth="2" />)}

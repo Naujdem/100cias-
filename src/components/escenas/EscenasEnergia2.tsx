@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escena viva del área 5, tema 6 (Recursos naturales y energía): de la represa al bombillo.
 
 const suave = 'opacity 0.7s ease, fill 0.8s ease'
@@ -5,7 +6,7 @@ const TINTA = '#3a3a3a'
 const AZUL = '#2f7fc1'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 
 const HID = ['embalse', 'caida', 'turbina', 'red']
@@ -47,8 +48,8 @@ export function EscenaHidroelectrica({ fase }: { fase: string }) {
       <g style={fuerte(3)}>
         {[290, 350].map((x) => <path key={x} d={`M ${x - 12} 250 L ${x} 150 L ${x + 12} 250 M ${x - 16} 165 H ${x + 16}`} stroke="#666" strokeWidth="3" fill="none" />)}
         <path d="M 255 210 Q 275 175 290 165 Q 320 175 350 165 Q 370 170 385 190" stroke="#e0a800" strokeWidth="2.5" fill="none" />
-        <text x="385" y="225" textAnchor="middle" fontSize="26">🏠</text>
-        <text x="385" y="198" textAnchor="middle" fontSize="16">💡</text>
+        <Icono e="🏠" x={385} y={225} s={26} />
+        <Icono e="💡" x={385} y={198} s={16} />
       </g>
       <T x={200} y={40} t={['La represa detiene el río y forma un embalse', 'El agua baja con fuerza por un tubo', 'El agua gira la turbina y el generador produce electricidad', 'Las torres llevan la electricidad a las casas'][i]} s={12} />
     </svg>

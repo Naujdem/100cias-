@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 3, tema 7: el mol.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -11,7 +12,7 @@ const VERDE = '#4f8a3c'
 const O = '#e2685c', H = '#f0f0f0'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 const agua = (x: number, y: number, k: number, r = 1) => (
   <g key={k}><circle cx={x} cy={y} r={7 * r} fill={O} /><circle cx={x - 7 * r} cy={y + 5 * r} r={4 * r} fill={H} stroke="#bbb" /><circle cx={x + 7 * r} cy={y + 5 * r} r={4 * r} fill={H} stroke="#bbb" /></g>

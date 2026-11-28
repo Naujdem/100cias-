@@ -1,5 +1,6 @@
 // Escenas vivas de Química orgánica, tema 9 (opcional): petróleo, plásticos y biocombustibles.
 import { Lienzo, T, ver, idx, suave, ROJO, AZUL, VERDE, TINTA } from './Molecula.tsx'
+import { Icono } from './Iconos.tsx'
 
 const OR = ['mar', 'entierro', 'coccion', 'trampa']
 
@@ -44,7 +45,7 @@ export function EscenaBiocombustibles({ fase }: { fase: string }) {
         <T x={200} y={240} t="Bioetanol de caña (valle del río Cauca)" s={13} c={VERDE} />
       </g>
       <g style={ver(i === 1)}>
-        <text x="70" y="180" fontSize="60" textAnchor="middle">🌴</text>
+        <Icono e="🌴" x={70} y={180} s={60} />
         <T x={240} y={130} t="aceite (triglicérido) + 3 metanol" s={13} />
         <T x={240} y={160} t="↓" s={18} c={ROJO} />
         <T x={240} y={190} t="3 ésteres metílicos (biodiésel) + glicerina" s={13} c={VERDE} />
@@ -52,14 +53,14 @@ export function EscenaBiocombustibles({ fase }: { fase: string }) {
       </g>
       <g style={ver(i === 2)}>
         <circle cx="200" cy="150" r="80" fill="none" stroke={VERDE} strokeWidth="4" strokeDasharray="10 6" />
-        <text x="200" y="85" fontSize="34" textAnchor="middle">🌱</text>
-        <text x="200" y="245" fontSize="34" textAnchor="middle">🚚</text>
+        <Icono e="🌱" x={200} y={85} s={34} />
+        <Icono e="🚚" x={200} y={245} s={34} />
         <T x={300} y={155} t="CO₂ →" s={13} c={ROJO} /><T x={100} y={155} t="← CO₂" s={13} c={VERDE} />
         <T x={200} y={155} t="la planta toma lo que el motor suelta" s={11} peso={600} />
       </g>
       <g style={ver(i === 3)}>
         {[['🌳', 'Si se tumba bosque, el balance empeora'], ['💧', 'Usan mucha agua y tierra'], ['🌽', 'Pueden competir con los alimentos'], ['♻️', 'Mejor: residuos como bagazo o aceite usado']].map(([e, t], k) => (
-          <g key={k}><text x="60" y={85 + k * 48} fontSize="28" textAnchor="middle">{e}</text><text x="90" y={80 + k * 48} fontSize="13" fontWeight="700" fill={TINTA}>{t}</text></g>
+          <g key={k}><Icono e={String(e)} x={60} y={85 + k * 48} s={28} /><text x="90" y={80 + k * 48} fontSize="13" fontWeight="700" fill={TINTA}>{t}</text></g>
         ))}
       </g>
       <T x={200} y={36} t={['Bioetanol', 'Biodiésel: una transesterificación', 'Menos CO₂ nuevo en la atmósfera', 'No todo lo «bio» es automáticamente bueno'][i]} s={15} c={[VERDE, VERDE, AZUL, ROJO][i]} />

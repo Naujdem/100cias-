@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono } from './Iconos.tsx'
 // Escenas vivas del área 5, tema 1 (Ciclos biogeoquímicos). El mismo paisaje para los cuatro ciclos: en cada fase
 // aparece su flecha (animada); las de fases anteriores quedan tenues para ver el ciclo completo al final.
 
@@ -36,7 +37,7 @@ function Paisaje({ nube = 1, carbon = false }: { nube?: number; carbon?: boolean
         <rect x="-5" y="-48" width="10" height="48" fill="#7a5a3a" />
         <circle cy="-62" r="24" fill="#4f8f4f" /><circle cx="-15" cy="-50" r="15" fill="#4f8f4f" /><circle cx="15" cy="-50" r="15" fill="#4f8f4f" />
       </g>
-      <text x="245" y="240" textAnchor="middle" fontSize="28">🐄</text>
+      <Icono e="🐄" x={245} y={240} s={28} />
     </g>
   )
 }
@@ -113,7 +114,7 @@ const FASES_CARBONO: Fase[] = [
       { d: 'M 190 162 C 195 145 198 130 202 115', c: GRIS },
     ],
   },
-  { flechas: [{ d: 'M 110 255 C 105 220 120 150 150 112', t: 'hongos y bacterias', x: 75, y: 200, c: GRIS }], extra: <text x="110" y="268" textAnchor="middle" fontSize="18">🍄</text> },
+  { flechas: [{ d: 'M 110 255 C 105 220 120 150 150 112', t: 'hongos y bacterias', x: 75, y: 200, c: GRIS }], extra: <Icono e="🍄" x={110} y={268} s={18} /> },
   {
     flechas: [
       { d: 'M 230 110 C 280 120 320 160 335 215', t: 'se disuelve', x: 330, y: 150 },
@@ -123,7 +124,7 @@ const FASES_CARBONO: Fase[] = [
   },
   {
     flechas: [{ d: 'M 30 215 C 40 170 90 130 140 112', t: 'humo con CO₂', x: 45, y: 150, c: '#c43c3c' }],
-    extra: <g><text x="30" y="238" textAnchor="middle" fontSize="26">🏭</text><Texto x={140} y={296} t="carbón y petróleo: carbono de hace millones de años" c="#fff" s={9} /></g>,
+    extra: <g><Icono e="🏭" x={30} y={238} s={26} /><Texto x={140} y={296} t="carbón y petróleo: carbono de hace millones de años" c="#fff" s={9} /></g>,
   },
 ]
 
@@ -141,10 +142,10 @@ const NITROGENO = ['fijacion', 'asimilacion', 'amonificacion', 'nitrificacion', 
 const FASES_NITROGENO: Fase[] = [
   {
     flechas: [{ d: 'M 110 108 C 105 150 100 200 98 248', t: 'bacterias fijadoras', x: 60, y: 175, c: MOR }],
-    extra: <g><text x="98" y="240" textAnchor="middle" fontSize="20">🫘</text>{[90, 98, 106].map((x) => <circle key={x} cx={x} cy={258} r="4" fill="#e8c8a0" stroke={MOR} />)}<text x="232" y="98" fontSize="18">⚡</text></g>,
+    extra: <g><Icono e="🫘" x={98} y={240} s={20} />{[90, 98, 106].map((x) => <circle key={x} cx={x} cy={258} r="4" fill="#e8c8a0" stroke={MOR} />)}<Icono e="⚡" x={232 + (18) / 2} y={98} s={18} /></g>,
   },
   { flechas: [{ d: 'M 160 262 C 168 240 172 225 175 205', t: 'raíces', x: 140, y: 230, c: VERDE }, { d: 'M 195 200 C 210 205 222 210 232 214', c: VERDE }] },
-  { flechas: [{ d: 'M 250 248 C 245 262 230 268 215 268', t: 'amonio', x: 250, y: 280, c: '#a06a2a' }], extra: <text x="200" y="274" textAnchor="middle" fontSize="16">🍄</text> },
+  { flechas: [{ d: 'M 250 248 C 245 262 230 268 215 268', t: 'amonio', x: 250, y: 280, c: '#a06a2a' }], extra: <Icono e="🍄" x={200} y={274} s={16} /> },
   { flechas: [{ d: 'M 190 268 H 150', t: 'amonio → nitratos', x: 170, y: 296, c: MOR }] },
   { flechas: [{ d: 'M 60 262 C 40 220 70 140 140 110', t: 'N₂ de vuelta al aire', x: 55, y: 140, c: MOR }] },
 ]
@@ -164,7 +165,7 @@ const FASES_FOSFORO: Fase[] = [
   { flechas: [{ d: 'M 100 215 C 115 240 135 255 150 262', t: 'fosfatos', x: 150, y: 285, c: CAFE }], extra: <g>{lluvia(40)}</g> },
   { flechas: [{ d: 'M 160 262 C 168 240 172 225 175 205', t: 'raíces', x: 140, y: 230, c: VERDE }] },
   { flechas: [{ d: 'M 195 200 C 210 205 222 210 232 214', t: 'ADN, ATP, huesos', x: 240, y: 192, c: VERDE }] },
-  { flechas: [{ d: 'M 250 248 C 245 262 230 268 200 266', t: 'restos', x: 250, y: 282, c: CAFE }], extra: <text x="190" y="272" textAnchor="middle" fontSize="16">🍄</text> },
+  { flechas: [{ d: 'M 250 248 C 245 262 230 268 200 266', t: 'restos', x: 250, y: 282, c: CAFE }], extra: <Icono e="🍄" x={190} y={272} s={16} /> },
   {
     flechas: [{ d: 'M 300 238 C 330 255 355 270 370 290', c: CAFE }, { d: 'M 330 296 C 250 300 90 292 75 215', t: 'millones de años', x: 200, y: 296, c: '#8a7a6a' }],
     extra: <g>{[0, 1, 2].map((k) => <rect key={k} x="295" y={284 + k * 6} width="110" height="4" fill="#c8b89a" />)}</g>,

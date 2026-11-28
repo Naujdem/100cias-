@@ -1,5 +1,6 @@
 // Escenas vivas de Química orgánica, tema 5: aromáticos y halogenuros.
 import { Molecula, construir, hexagono, fuera, Lienzo, T, ver, idx, suave, ROJO, AZUL, VERDE, TINTA } from './Molecula.tsx'
+import { Icono } from './Iconos.tsx'
 
 function Anillo({ cx, cy, r = 45, dobles = 0, circulo = false, color = TINTA }: { cx: number; cy: number; r?: number; dobles?: 0 | 1 | 2; circulo?: boolean; color?: string }) {
   const p = hexagono(cx, cy, r)
@@ -84,10 +85,10 @@ export function EscenaCfc({ fase }: { fase: string }) {
       <rect x="-50" y="60" width="500" height="50" fill="#b9d3ee" opacity={i === 4 ? 0.9 : i >= 3 ? 0.4 : 0.8} style={{ transition: suave }} />
       <T x={360} y={80} t="capa de ozono" s={10} c={AZUL} />
       <rect x="-50" y="250" width="500" height="60" fill="#8fbf6f" />
-      <g style={ver(i === 0)}><rect x="60" y="200" width="26" height="50" rx="6" fill="#c43c3c" /><rect x="66" y="192" width="14" height="10" fill="#666" /><text x="140" y="245" fontSize="36" textAnchor="middle">🧊</text></g>
+      <g style={ver(i === 0)}><rect x="60" y="200" width="26" height="50" rx="6" fill="#c43c3c" /><rect x="66" y="192" width="14" height="10" fill="#666" /><Icono e="🧊" x={140} y={245} s={36} /></g>
       <g style={{ ...ver(i < 2), transition: suave, transform: `translate(0px, ${y - 230}px)` }}><Molecula mol={cfc(220, 230)} s={0.8} /></g>
       <g style={ver(i === 2 || i === 3)}>
-        <text x="60" y="40" fontSize="32">☀️</text>
+        <Icono e="☀️" x={60 + (32) / 2} y={40} s={32} />
         <path d="M90 40 L180 80" stroke="#c48a00" strokeWidth="3" strokeDasharray="6 4" />
         <Molecula mol={construir([['C', 200, 90], ['Cl', 176, 90], ['F', 200, 66], ['F', 200, 114]], [[0, 1], [0, 2], [0, 3]], 'no')} s={0.8} opacidad={i === 2 ? 1 : 0.3} />
         <circle cx={i === 3 ? 290 : 248} cy="90" r="11" fill="#5aa84a" stroke={TINTA} style={{ transition: suave }} />

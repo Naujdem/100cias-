@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 2, tema 7: geometría molecular y fuerzas intermoleculares.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -10,7 +11,7 @@ const AZUL = '#3f6fb8'
 const ROJO = '#c43c3c'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 /** Molécula de agua dibujada en (x, y), girada `a` grados. */
 function Agua({ x, y, a = 0, cargas = false }: { x: number; y: number; a?: number; cargas?: boolean }) {

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 1, tema 4 (Cambios físicos y químicos).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease'
@@ -8,7 +9,7 @@ const AZUL = '#2f6db3'
 const OXIDO = '#b5531f'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -32,12 +33,12 @@ export function EscenaPapelCambios({ fase }: { fase: string }) {
       </Ver>
       <Ver si={i === 2}>
         {[[110, 100, -12], [210, 95, 8], [130, 175, 6], [230, 170, -6]].map(([x, y, r], k) => <rect key={k} x={x} y={y} width="60" height="70" fill="#fff" stroke="#aaa" strokeWidth="2" transform={`rotate(${r} ${x + 30} ${y + 35})`} />)}
-        <text x="330" y="140" textAnchor="middle" fontSize="34">✂️</text>
+        <Icono e="✂️" x={330} y={140} s={34} />
       </Ver>
       <Ver si={quimico}>
         <ellipse cx="200" cy="230" rx="70" ry="14" fill="#3b3b3b" />
         {[170, 200, 230].map((x) => <path key={x} d={`M ${x} 210 q -10 -30 5 -60 q 12 -25 -2 -50`} stroke="#999" strokeWidth="6" fill="none" opacity="0.6" />)}
-        <text x="200" y="215" textAnchor="middle" fontSize="40">🔥</text>
+        <Icono e="🔥" x={200} y={215} s={40} />
         <T x={95} y={120} t="humo y gases" c={ROJO} />
         <T x={300} y={250} t="ceniza" c={ROJO} />
       </Ver>
@@ -75,18 +76,18 @@ export function EscenaSenalesQuimicas({ fase }: { fase: string }) {
         <rect x="230" y="150" width="70" height="12" fill={OXIDO} /><rect x="220" y="140" width="10" height="32" fill={OXIDO} />
         <T x={155} y={200} t="nuevo" s={11} /><T x={265} y={200} t="oxidado" c={OXIDO} s={11} />
       </Ver>
-      <Ver si={i === 2}><text x="200" y="210" textAnchor="middle" fontSize="80">🔥</text></Ver>
+      <Ver si={i === 2}><Icono e="🔥" x={200} y={210} s={80} /></Ver>
       {/* leche cortada: grumos */}
       <Ver si={i === 3}>
         <path d="M 150 120 H 250 L 240 240 H 160 Z" fill="#fffdf6" stroke="#999" strokeWidth="2" />
         {[[180, 200], [205, 215], [225, 195], [195, 180], [215, 225]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="9" fill="#f1e7c7" stroke="#cdb980" />)}
-        <text x="270" y="140" textAnchor="middle" fontSize="30">🍋</text>
+        <Icono e="🍋" x={270} y={140} s={30} />
       </Ver>
       <Ver si={i === 4}>
-        <text x="200" y="200" textAnchor="middle" fontSize="70">🍌</text>
+        <Icono e="🍌" x={200} y={200} s={70} />
         {[170, 200, 230].map((x) => <path key={x} d={`M ${x} 130 q 8 -15 0 -30 q -8 -15 0 -30`} stroke="#8a9a3a" strokeWidth="4" fill="none" />)}
       </Ver>
-      <text x="60" y="80" textAnchor="middle" fontSize="40">{datos.e}</text>
+      <Icono e={String(datos.e)} x={60} y={80} s={40} />
       <T x={220} y={60} t={datos.t} c={ROJO} s={16} />
       <T x={200} y={278} t={datos.ej} s={12} />
     </svg>
@@ -107,7 +108,7 @@ export function EscenaMacheteOxido({ fase }: { fase: string }) {
       {i === 2 && [[150, 170], [220, 160], [280, 160], [190, 180]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="7" fill="#8a3a12" opacity="0.7" />)}
       <rect x="20" y="168" width="55" height="24" rx="6" fill="#6b4226" />
       <Ver si={i === 1}>
-        {[[140, 120], [200, 110], [260, 115], [170, 95], [230, 90]].map(([x, y], k) => <text key={k} x={x} y={y} fontSize="18">💧</text>)}
+        {[[140, 120], [200, 110], [260, 115], [170, 95], [230, 90]].map(([x, y], k) => <Icono key={k} e="💧" x={x + (18) / 2} y={y} s={18} />)}
         <T x={200} y={235} t="hierro + oxígeno + agua" c={AZUL} s={13} />
       </Ver>
       <Ver si={i === 2}><T x={200} y={235} t="→ óxido de hierro: una sustancia nueva" c={OXIDO} s={13} /></Ver>

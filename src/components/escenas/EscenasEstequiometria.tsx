@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 3, tema 8: estequiometría.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -11,10 +12,10 @@ const VERDE = '#4f8a3c'
 const O = '#e2685c', H = '#f0f0f0'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 const Emo = ({ x, y, e, s = 22, o = 1 }: { x: number; y: number; e: string; s?: number; o?: number }) => (
-  <text x={x} y={y} textAnchor="middle" fontSize={s} opacity={o} style={{ transition: 'opacity 0.8s' }}>{e}</text>
+  <g style={{ transition: 'opacity 0.8s' }} opacity={o}><Icono e={String(e)} x={x} y={y} s={s} /></g>
 )
 const h2 = (x: number, y: number, o = 1) => <g opacity={o} style={{ transition: 'opacity 0.8s' }}><circle cx={x - 6} cy={y} r={7} fill={H} stroke="#999" /><circle cx={x + 6} cy={y} r={7} fill={H} stroke="#999" /></g>
 const o2 = (x: number, y: number, o = 1) => <g opacity={o} style={{ transition: 'opacity 0.8s' }}><circle cx={x - 7} cy={y} r={8} fill={O} /><circle cx={x + 7} cy={y} r={8} fill={O} /></g>

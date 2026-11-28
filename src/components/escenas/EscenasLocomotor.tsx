@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 8 (Huesos y músculos).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -12,7 +13,7 @@ const BORDE = '#a89870'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -139,7 +140,7 @@ export function EscenaLocAntagonistas({ fase }: { fase: string }) {
       {/* antebrazo que gira en el codo */}
       <g style={{ transition: suave, transform: `rotate(${ang}deg)`, transformOrigin: '228px 148px' }}>
         <rect x="228" y="141" width="130" height="14" rx="7" fill={HUESO} stroke={BORDE} strokeWidth="2" />
-        <text x="370" y="156" fontSize="22">✊</text>
+        <Icono e="✊" x={370 + (22) / 2} y={156} s={22} />
       </g>
       <circle cx="228" cy="148" r="9" fill="#9cc8ec" stroke={AZUL} strokeWidth="2" />
       <T x={140} y={doblado ? 98 : 110} t={`bíceps ${doblado ? '(se contrae)' : ''}`} c={doblado ? ROJO : TINTA} s={11} />

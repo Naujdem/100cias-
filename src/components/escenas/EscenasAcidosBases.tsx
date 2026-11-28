@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 4, tema 8: ácidos, bases y pH.
 
 const suave = 'all 1.1s cubic-bezier(.45,.05,.25,1)'
@@ -11,7 +12,7 @@ const VERDE = '#4f8a3c'
 export const COLOR_REPOLLO = ['#d6243b', '#d62a52', '#d9356b', '#c9407e', '#a34a95', '#8a4fa6', '#7356ad', '#5a5fb2', '#3f74a8', '#3a8a8a', '#3f9a5c', '#7fb03a', '#c2c22e', '#d9c62a', '#e0b927']
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Tubo({ x, color, et, y = 70 }: { x: number; color: string; et?: string; y?: number }) {
   return (
@@ -30,7 +31,7 @@ const AB = ['acidos', 'bases', 'arrhenius']
 export function EscenaAcidoBase({ fase }: { fase: string }) {
   const i = idx(AB, fase)
   const fila = (items: [string, string][]) => items.map(([ic, n], k) => (
-    <g key={n}><text x={70 + k * 90} y={130} textAnchor="middle" fontSize="40">{ic}</text><T x={70 + k * 90} y={160} t={n} s={11} /></g>
+    <g key={n}><Icono e={String(ic)} x={70 + k * 90} y={130} s={40} /><T x={70 + k * 90} y={160} t={n} s={11} /></g>
   ))
   return (
     <svg viewBox="0 0 400 300" role="img" aria-label={`Ácidos y bases: ${fase}`} className="h-full w-full">

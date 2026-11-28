@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 5, tema 3 (Suelo y uso del territorio).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease'
@@ -7,7 +8,7 @@ const ROJO = '#c43c3c'
 const fondo = (c: string) => <rect x="-1500" y="-1500" width="3400" height="3300" fill={c} style={{ transition: 'fill 0.8s' }} />
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -32,11 +33,11 @@ export function EscenaFormacionSuelo({ fase }: { fase: string }) {
       {/* suelo que crece encima de la roca */}
       <rect x="20" y={120 - capa} width="360" height={capa} fill="#7a5a3a" style={{ transition: 'all 1.1s ease' }} />
       <rect x="20" y={120 - capa} width="360" height={Math.min(capa, i >= 3 ? 30 : 6)} fill="#3a2a1a" style={{ transition: 'all 1.1s ease', opacity: i >= 2 ? 1 : 0 }} />
-      <Ver si={i === 1}><text x="60" y="60" fontSize="26">☀️</text><text x="320" y="60" fontSize="26">🌧️</text></Ver>
+      <Ver si={i === 1}><Icono e="☀️" x={60 + (26) / 2} y={60} s={26} /><Icono e="🌧️" x={320 + (26) / 2} y={60} s={26} /></Ver>
       <Ver si={i >= 2}>{[60, 140, 220, 300].map((x) => <ellipse key={x} cx={x} cy={120 - capa} rx="20" ry="6" fill={i >= 3 ? '#6a9a4a' : '#d9c86a'} />)}</Ver>
       <Ver si={i >= 3}>
         <Arbol x={100} y={122 - capa} k={0.7} /><Arbol x={290} y={122 - capa} k={0.8} />
-        <text x="190" y={160 - capa} textAnchor="middle" fontSize="16">🪱</text><text x="240" y={150 - capa} textAnchor="middle" fontSize="14">🍄</text>
+        <Icono e="🪱" x={190} y={160 - capa} s={16} /><Icono e="🍄" x={240} y={150 - capa} s={14} />
       </Ver>
       <Ver si={i === 4}>
         <T x={355} y={120 - capa + 18} t="A" c="#fff" s={13} />
@@ -88,7 +89,7 @@ export function EscenaDeforestacion({ fase }: { fase: string }) {
       {fondo(i === 3 ? '#f4ead8' : '#e7f0e4')}
       {i === 3 && <circle cx="340" cy="50" r="24" fill="#f4c542" />}
       <rect x="-10" y="230" width="420" height="80" fill={suelo} style={{ transition: suave }} />
-      <Ver si={i === 0}>{[40, 100, 160, 220, 280, 340].map((x, k) => <Arbol key={x} x={x} y={232} k={1 + (k % 2) * 0.3} c={k % 2 ? '#3f7f4a' : '#4f8f4f'} />)}<text x="200" y="150" textAnchor="middle" fontSize="20">🦜</text></Ver>
+      <Ver si={i === 0}>{[40, 100, 160, 220, 280, 340].map((x, k) => <Arbol key={x} x={x} y={232} k={1 + (k % 2) * 0.3} c={k % 2 ? '#3f7f4a' : '#4f8f4f'} />)}<Icono e="🦜" x={200} y={150} s={20} /></Ver>
       <Ver si={i === 1}>
         {[40, 100, 160, 220, 280, 340].map((x) => <rect key={x} x={x - 5} y="215" width="10" height="16" fill="#5a3a20" />)}
         {[70, 190, 310].map((x) => <path key={x} d={`M ${x - 18} 230 q 18 -60 36 0`} fill="#e08a2e" opacity="0.75" />)}
@@ -96,11 +97,11 @@ export function EscenaDeforestacion({ fase }: { fase: string }) {
       </Ver>
       <Ver si={i === 2}>
         {Array.from({ length: 18 }, (_, k) => <path key={k} d={`M ${12 + k * 22} 232 l -4 -12 M ${12 + k * 22} 232 l 4 -12`} stroke="#9ab84a" strokeWidth="2" />)}
-        <text x="120" y="226" textAnchor="middle" fontSize="30">🐄</text><text x="270" y="226" textAnchor="middle" fontSize="30">🐄</text>
+        <Icono e="🐄" x={120} y={226} s={30} /><Icono e="🐄" x={270} y={226} s={30} />
       </Ver>
       <Ver si={i === 3}>
         {[60, 160, 280].map((x) => <path key={x} d={`M ${x} 232 l 14 30 l -8 20`} stroke="#8a6a48" strokeWidth="5" fill="none" />)}
-        <text x="200" y="224" textAnchor="middle" fontSize="22">🌵</text>
+        <Icono e="🌵" x={200} y={224} s={22} />
       </Ver>
       <T x={200} y={30} t={['agua que se infiltra, mucha vida', 'tala y quema: humo y carbono al aire', 'potrero: suelo compactado y erosión', 'sin capa fértil ni agua: la tierra deja de producir'][i]} c={i === 0 ? '#3f7f4a' : ROJO} s={12} />
     </svg>

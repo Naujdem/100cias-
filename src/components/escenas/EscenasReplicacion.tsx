@@ -2,6 +2,7 @@
 // las enzimas de la horquilla y los errores y su corrección.
 import type { ReactNode } from 'react'
 import { COLOR_BASE, CromosomaX } from './EscenasAdn.tsx'
+import { conIcono } from './Iconos.tsx'
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
 const ver = (si: boolean, mover = 'none', quieto = 'none') => ({ transition: suave, opacity: si ? 1 : 0, transform: si ? mover : quieto })
@@ -16,7 +17,7 @@ const TINTA = '#3a3a3a'
 const PAREJA: Record<string, string> = { A: 'T', T: 'A', G: 'C', C: 'G' }
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Letra({ x, y, w, h, b, op = 1 }: { x: number; y: number; w: number; h: number; b: string; op?: number }) {
   return (

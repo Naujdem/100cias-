@@ -1,4 +1,5 @@
 import { Particulas } from './EscenasGases.tsx'
+import { conIcono } from './Iconos.tsx'
 
 // Escenas vivas de Química, área 4, tema 2: leyes de los gases.
 
@@ -13,7 +14,7 @@ const VERDE = '#4f8a3c'
 const GAS = '#5b8fd6'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /* ── Boyle: la jeringa tapada ─────────────────────────────────────────── */

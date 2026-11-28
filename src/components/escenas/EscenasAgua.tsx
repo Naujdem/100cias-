@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 5, tema 2 (El agua y las cuencas).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, height 1s ease, y 1s ease'
@@ -7,7 +8,7 @@ const AZUL = '#2f7fc1'
 const ROJO = '#c43c3c'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -27,13 +28,13 @@ export function EscenaAguaPlaneta({ fase }: { fase: string }) {
       <path d="M 70 90 L 90 250 H 190 L 210 90" fill="none" stroke="#666" strokeWidth="4" />
       <path d="M 70 90 Q 140 30 210 90" fill="none" stroke="#666" strokeWidth="3" />
       <T x={140} y={275} t={i >= 1 ? '≈97 %: salada' : '10 litros = toda el agua'} c={i >= 1 ? '#2f5f88' : TINTA} />
-      <Ver si={i >= 1}><text x="140" y="175" textAnchor="middle" fontSize="28">🌊</text></Ver>
+      <Ver si={i >= 1}><Icono e="🌊" x={140} y={175} s={28} /></Ver>
       {/* tres vasos de agua dulce */}
       <Ver si={i >= 2}>
         {[250, 295, 340].map((x, k) => (
           <g key={x}>
             <path d={`M ${x - 16} 180 L ${x - 12} 240 H ${x + 12} L ${x + 16} 180 Z`} fill={k < 2 ? '#d8eefa' : '#9fd0f0'} stroke="#888" strokeWidth="2" />
-            <text x={x} y="218" textAnchor="middle" fontSize="16">{k < 2 ? '🧊' : '🪨'}</text>
+            <Icono e={String(k < 2 ? '🧊' : '🪨')} x={x} y={218} s={16} />
           </g>
         ))}
         <T x={295} y={170} t="≈3 %: dulce" c={AZUL} />
@@ -66,7 +67,7 @@ export function EscenaCuenca({ fase }: { fase: string }) {
       <path d="M 20 210 C 10 120 50 40 140 25 C 230 10 330 30 375 90 C 390 150 360 220 330 250 C 250 270 100 270 20 210 Z" fill="#cfe2b8" />
       <path d="M 20 210 C 10 120 50 40 140 25 C 230 10 330 30 375 90 C 390 150 360 220 330 250"
         fill="none" stroke={ROJO} strokeWidth={i === 0 ? 4 : 2} strokeDasharray="8 6" style={{ transition: suave, opacity: i === 0 ? 1 : 0.4 }} />
-      {[[60, 40], [190, 22], [320, 50], [30, 150], [370, 170]].map(([x, y]) => <text key={x} x={x} y={y + 8} textAnchor="middle" fontSize="18">⛰️</text>)}
+      {[[60, 40], [190, 22], [320, 50], [30, 150], [370, 170]].map(([x, y]) => <Icono key={x} e="⛰️" x={x} y={y + 8} s={18} />)}
       <Ver si={i === 0}><T x={200} y={140} t="la divisoria: los filos que separan las cuencas" c={ROJO} s={11} /></Ver>
       {AFLUENTES.map((d, k) => <path key={k} d={d} fill="none" stroke={AZUL} strokeWidth={i === 2 ? 4 : 2.5} strokeLinecap="round" style={{ transition: suave, opacity: i >= 2 ? 1 : 0 }} />)}
       <path d="M 155 160 C 170 190 185 210 210 220 C 250 235 290 255 330 285" fill="none" stroke={AZUL} strokeWidth={i === 3 ? 10 : 7} strokeLinecap="round" style={{ transition: suave, opacity: i >= 3 ? 1 : 0 }} />
@@ -116,7 +117,7 @@ export function EscenaParamoEsponja({ fase }: { fase: string }) {
       {!dano && [20, 60, 100, 140, 180, 220, 260].map((x) => <ellipse key={x} cx={x} cy="150" rx="22" ry="7" fill="#6a9a4a" />)}
       <rect x="-10" y="260" width="420" height="50" fill="#9a8f84" />
       {!dano ? <g><Frailejon x={50} y={148} /><Frailejon x={150} y={146} /><Frailejon x={240} y={148} /></g>
-        : <g><text x="80" y="146" textAnchor="middle" fontSize="26">🐄</text><text x="200" y="146" textAnchor="middle" fontSize="22">🥔</text><text x="260" y="146" textAnchor="middle" fontSize="22">🔥</text></g>}
+        : <g><Icono e="🐄" x={80} y={146} s={26} /><Icono e="🥔" x={200} y={146} s={22} /><Icono e="🔥" x={260} y={146} s={22} /></g>}
       {/* nacimiento */}
       <path d="M 310 200 C 340 210 360 220 410 222" fill="none" stroke={AZUL} strokeWidth={i === 2 ? 7 : i === 3 ? 1.5 : 4} strokeLinecap="round" style={{ transition: suave }} />
       <T x={355} y={198} t="nacimiento" c={AZUL} s={10} />

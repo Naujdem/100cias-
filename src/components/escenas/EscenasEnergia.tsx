@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 3 (Flujo de energía): productores y consumidores, cadena trófica y pirámide.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -11,13 +12,13 @@ const MOR = '#8a5aa8'
 const TINTA = '#3a3a3a'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Ser({ x, y, ic, t, c, s = 30 }: { x: number; y: number; ic: string; t: string; c: string; s?: number }) {
   return (
     <g>
       <circle cx={x} cy={y} r={s} fill="#fff" stroke={c} strokeWidth="3" />
-      <text x={x} y={y + s * 0.33} textAnchor="middle" fontSize={s}>{ic}</text>
+      <Icono e={String(ic)} x={x} y={y + s * 0.33} s={s} />
       <Texto x={x} y={y + s + 16} t={t} c={c} s={11} />
     </g>
   )
@@ -122,7 +123,7 @@ export function EscenaPiramide({ fase }: { fase: string }) {
       })}
       <rect x="10" y="10" width="380" height="40" rx="10" fill="#fff" opacity="0.92" />
       <Texto x={200} y={35} t={['Los productores captan la energía del sol', 'Al nivel siguiente pasa solo cerca del 10 %', 'El resto se gasta en vivir y se pierde como calor', 'Por eso las cadenas son cortas y hay pocos jaguares'][i]} s={12} />
-      <g style={ver(i === 2)}>{[60, 340].map((x) => <text key={x} x={x} y="160" textAnchor="middle" fontSize="22">🔥</text>)}</g>
+      <g style={ver(i === 2)}>{[60, 340].map((x) => <Icono key={x} e="🔥" x={x} y={160} s={22} />)}</g>
     </svg>
   )
 }

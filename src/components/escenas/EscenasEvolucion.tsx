@@ -1,5 +1,6 @@
 // Escenas vivas del área 4 (evolución): tema 1 (historia) y tema 2 (evidencias).
 import { Extremidad, ESPECIES, HUESOS, type Especie } from '../diagramas/ExtremidadesHomologas.tsx'
+import { Icono, conIcono } from './Iconos.tsx'
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
 const ver = (si: boolean, mover = 'none', quieto = 'none') => ({ transition: suave, opacity: si ? 1 : 0, transform: si ? mover : quieto })
@@ -14,7 +15,7 @@ const ROJO = '#c43c3c'
 const ARENA = '#e8d6b0'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 const Flecha = ({ id }: { id: string }) => (
   <defs>
@@ -52,7 +53,7 @@ export function EscenaLinneo({ fase }: { fase: string }) {
         const y = orden ? oy : ry
         return (
           <g key={k} style={{ transition: suave, transform: `translate(${x}px, ${y}px)`, opacity: i >= 2 && k !== 2 ? 0.15 : 1 }}>
-            <text textAnchor="middle" dominantBaseline="middle" fontSize="32">{s.e}</text>
+            <Icono e={String(s.e)} x={0} y={0 + (32) * 0.35} s={32} />
           </g>
         )
       })}
@@ -143,7 +144,7 @@ export function EscenaCuvier({ fase }: { fase: string }) {
             <rect x="80" y={70 + k * 50} width="240" height="50" fill={c} />
             <text x="330" y={100 + k * 50} fontSize="10" fontWeight="700" fill={TINTA}>{k === 0 ? 'más reciente' : k === 3 ? 'más antigua' : ''}</text>
             <g style={ver(i >= 1)}>
-              <text x={130 + k * 50} y={102 + k * 50} textAnchor="middle" fontSize="24" style={{ opacity: i === 3 && k === 1 ? 0.2 : 1, transition: suave }}>{FOSILES[3 - k]}</text>
+              <g style={{ opacity: i === 3 && k === 1 ? 0.2 : 1, transition: suave }}><Icono e={String(FOSILES[3 - k])} x={130 + k * 50} y={102 + k * 50} s={24} /></g>
             </g>
           </g>
         ))}
@@ -251,7 +252,7 @@ export function EscenaBeagle({ fase }: { fase: string }) {
         <T x={70} y={128} t="Galápagos" s={9} />
         <polyline points={RUTA.slice(0, paso + 1).map((p) => p.join(',')).join(' ')} fill="none" stroke="#5a7fa8" strokeWidth="2" strokeDasharray="5 4" />
         <g style={{ transition: suave, transform: `translate(${bx}px, ${by}px)` }}>
-          <text textAnchor="middle" dominantBaseline="middle" fontSize="20">⛵</text>
+          <Icono e="⛵" x={0} y={0 + (20) * 0.35} s={20} />
         </g>
         <g style={ver(i === 1)}><T x={320} y={200} t="🦥 fósiles gigantes" s={13} /></g>
         <g style={ver(i === 2)}><T x={320} y={200} t="🐢 una tortuga por isla" s={13} /></g>
@@ -501,7 +502,7 @@ export function EscenaEmbriones({ fase }: { fase: string }) {
       {VERTEBRADOS.map((v, k) => (
         <g key={v.n} transform={`translate(${60 + k * 93} 140)`}>
           <Embrion k={k} i={i} />
-          <text textAnchor="middle" fontSize="54" dominantBaseline="middle" style={{ transition: suave, opacity: i === 2 ? 1 : 0 }}>{v.adulto}</text>
+          <g style={{ transition: suave, opacity: i === 2 ? 1 : 0 }}><Icono e={String(v.adulto)} x={0} y={0 + (54) * 0.35} s={54} /></g>
           <T x={0} y={95} t={v.n} s={13} />
         </g>
       ))}
@@ -870,7 +871,7 @@ export function EscenaMigracion({ fase }: { fase: string }) {
       <T x={245} y={260} t="Colombia" s={10} />
       <path d="M 150 70 Q 230 140 240 225" fill="none" stroke="#888" strokeWidth="2" strokeDasharray="5 5" />
       <g style={{ transition: 'transform 1.6s cubic-bezier(.45,.05,.25,1)', transform: `translate(${pos[0]}px, ${pos[1]}px)` }}>
-        <text textAnchor="middle" dominantBaseline="middle" fontSize="24">🐦</text>
+        <Icono e="🐦" x={0} y={0 + (24) * 0.35} s={24} />
       </g>
       <T x={330} y={40} t={['Junio', 'Septiembre', 'Diciembre', 'Abril'][i]} s={18} c={AZUL} />
       <rect x="20" y="250" width="170" height="44" rx="10" fill="#fff" />
@@ -1243,7 +1244,7 @@ export function EscenaCategorias({ fase }: { fase: string }) {
           </g>
         )
       })}
-      <text x="200" y="175" textAnchor="middle" fontSize={i === 5 ? 50 : 26} style={{ transition: suave }}>{CAJAS_TAX[i].e}</text>
+      <g style={{ transition: suave }}><Icono e={String(CAJAS_TAX[i].e)} x={200} y={175} s={i === 5 ? 50 : 26} /></g>
       <T x={200} y={268} t={['Dominio: el grupo más amplio', 'Reino: todos los animales', 'Clase: los mamíferos', 'Orden: los carnívoros', 'Familia: los osos', 'Especie: el oso de anteojos'][i]} s={13} />
       <T x={200} y={288} t="cada nivel cabe dentro del anterior" s={10} peso={600} />
     </svg>
@@ -1429,7 +1430,7 @@ export function EscenaTierraFirme({ fase }: { fase: string }) {
       <g style={ver(i >= 1)}>{[260, 300, 340, 380].map((x) => <T key={x} x={x} y={162} t="🌱" s={18} />)}</g>
       <g style={ver(i >= 1)}><T x={320} y={130} t="🪲" s={16} /></g>
       <g style={{ transition: 'transform 1.4s cubic-bezier(.45,.05,.25,1), opacity 0.7s', opacity: i >= 2 ? 1 : 0, transform: i >= 2 ? 'translate(230px, 150px)' : 'translate(150px, 210px)' }}>
-        <text textAnchor="middle" fontSize="28">🦎</text>
+        <Icono e="🦎" x={0} y={0} s={28} />
       </g>
       <g style={ver(i === 3)}><T x={330} y={200} t="🥚" s={24} /><T x={330} y={230} t="huevo con cáscara" s={10} /></g>
       <rect x="20" y="10" width="360" height="40" rx="8" fill="#ffffffcc" />
@@ -1460,7 +1461,7 @@ export function EscenaExtinciones({ fase }: { fase: string }) {
       <polyline points={DIVERSIDAD.map(([t, d]) => `${XT(t)},${YD(d)}`).join(' ')} fill="none" stroke={VERDE} strokeWidth="3" />
       {caidas.map((t) => (
         <g key={t}>
-          <text x={XT(t)} y="225" textAnchor="middle" fontSize="12">💀</text>
+          <Icono e="💀" x={XT(t)} y={225} s={12} />
           <circle cx={XT(t)} cy={YD(DIVERSIDAD.find((p) => p[0] === t)![1])} r="9" fill="none" stroke={ROJO} strokeWidth="2.5"
             style={{ transition: suave, opacity: (i === 1 && t === 252) || (i === 2 && t === 66) || i === 0 ? 1 : 0.15 }} />
           <text x={XT(t)} y="268" textAnchor="middle" fontSize="9" fontWeight="700" style={{ opacity: i === 0 ? 1 : 0, transition: suave }}>{t}</text>

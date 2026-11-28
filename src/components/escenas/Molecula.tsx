@@ -1,4 +1,5 @@
 import type React from 'react'
+import { conIcono } from './Iconos.tsx'
 // Dibujo de moléculas para Química orgánica (área 5): bolas y palos en SVG.
 // `construir` recibe los átomos pesados con su posición y los enlaces, y pone los hidrógenos que faltan
 // para completar la valencia (C 4, N 3, O 2, halógenos 1), en los huecos que dejan los demás enlaces.
@@ -122,7 +123,7 @@ export const AZUL = '#3f6fb8'
 export const VERDE = '#4f8a3c'
 
 export function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /** Lienzo 400×300 con el fondo de siempre. */
