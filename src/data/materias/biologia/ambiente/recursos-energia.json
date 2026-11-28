@@ -71,9 +71,12 @@
         {
           "titulo": "Se renueva o se agota",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "🌳", "titulo": "Renovables", "puntos": ["Agua, suelo, bosques, peces", "Se recuperan con el tiempo", "Si se usan con cuidado"] },
-            "der": { "icono": "🛢️", "titulo": "No renovables", "puntos": ["Petróleo, carbón, gas", "Oro y otros minerales", "Lo que se usa no vuelve"] }
+            "tipo": "escena",
+            "id": "renovables",
+            "fases": [
+              { "id": "renovable", "nombre": "Renovables", "texto": "Agua, suelo, bosques y peces se recuperan con el tiempo, si se usan con cuidado." },
+              { "id": "no-renovable", "nombre": "No renovables", "texto": "Petróleo, carbón, gas y minerales tardaron millones de años en formarse: lo que se usa no vuelve." }
+            ]
           }
         }
       ],
@@ -218,6 +221,19 @@
         }
       },
       "diapositivas": [
+        {
+          "titulo": "Cómo funciona una represa",
+          "visual": {
+            "tipo": "escena",
+            "id": "represa",
+            "fases": [
+              { "id": "rio", "nombre": "El río", "texto": "Antes, el Magdalena corre libre por el valle y los peces suben a desovar." },
+              { "id": "presa", "nombre": "La presa", "texto": "Un muro atraviesa el río y retiene el agua." },
+              { "id": "embalse", "nombre": "El embalse", "texto": "El agua sube y cubre tierras, bosque seco y casas." },
+              { "id": "energia", "nombre": "La energía", "texto": "El agua cae por la turbina, la hace girar y produce electricidad." }
+            ]
+          }
+        },
         {
           "titulo": "Dos caras de la represa",
           "visual": {
@@ -377,7 +393,15 @@
       "diapositivas": [
         {
           "titulo": "Viviendo prestado",
-          "visual": { "tipo": "cifra", "icono": "🌍", "valor": "≈ 1,7 planetas", "texto": "es lo que consume hoy la humanidad cada año." }
+          "visual": {
+            "tipo": "escena",
+            "id": "huella-ecologica",
+            "fases": [
+              { "id": "un-planeta", "nombre": "Un planeta", "texto": "Cada año la Tierra renueva bosques, peces y cultivos y absorbe parte del CO₂." },
+              { "id": "humanidad", "nombre": "≈ 1,7 planetas", "texto": "La humanidad consume como si tuviera 1,7 planetas: vivimos prestado." },
+              { "id": "bajar", "nombre": "Bajar la huella", "texto": "Menos carne, no desperdiciar, moverse limpio y comprar local." }
+            ]
+          }
         },
         {
           "titulo": "Bajar la huella",

@@ -152,26 +152,28 @@
         {
           "titulo": "Un país de muchas amenazas",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🌋", "titulo": "Volcanes", "texto": "Nevado del Huila, Ruiz, Galeras." },
-              { "icono": "🫨", "titulo": "Sismos", "texto": "Choque de placas tectónicas." },
-              { "icono": "⛰️", "titulo": "Deslizamientos", "texto": "Laderas empinadas y lluviosas." },
-              { "icono": "🌊", "titulo": "Avenidas torrenciales", "texto": "Crecientes súbitas con lodo y rocas." },
-              { "icono": "🏘️", "titulo": "Inundaciones", "texto": "Temporadas de lluvia y La Niña." },
-              { "icono": "🔥", "titulo": "Incendios", "texto": "Temporada seca y El Niño." }
+            "tipo": "escena",
+            "id": "amenazas-colombia",
+            "fases": [
+              { "id": "volcan", "nombre": "Volcanes", "texto": "Nevado del Huila, Ruiz, Galeras: lava, ceniza y lahares." },
+              { "id": "sismo", "nombre": "Sismos", "texto": "El choque de placas tectónicas hace temblar la tierra." },
+              { "id": "deslizamiento", "nombre": "Deslizamientos", "texto": "Laderas empinadas y lluviosas que se vienen abajo." },
+              { "id": "avenida", "nombre": "Avenidas torrenciales", "texto": "Crecientes súbitas que bajan con lodo y rocas." },
+              { "id": "inundacion", "nombre": "Inundaciones", "texto": "En temporadas de lluvia y con La Niña, los ríos se desbordan." },
+              { "id": "incendio", "nombre": "Incendios", "texto": "En la temporada seca y con El Niño, el fuego se riega rápido." }
             ]
           }
         },
         {
           "titulo": "Semáforo del volcán",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🟢", "titulo": "Verde", "texto": "Volcán activo, estable." },
-              { "icono": "🟡", "titulo": "Amarillo", "texto": "Cambios en su actividad." },
-              { "icono": "🟠", "titulo": "Naranja", "texto": "Probable erupción en días o semanas." },
-              { "icono": "🔴", "titulo": "Rojo", "texto": "Erupción inminente o en curso." }
+            "tipo": "escena",
+            "id": "semaforo-volcan",
+            "fases": [
+              { "id": "verde", "nombre": "Verde", "texto": "Volcán activo, estable." },
+              { "id": "amarillo", "nombre": "Amarillo", "texto": "Cambios en su actividad: más sismos y gases." },
+              { "id": "naranja", "nombre": "Naranja", "texto": "Probable erupción en días o semanas." },
+              { "id": "rojo", "nombre": "Rojo", "texto": "Erupción inminente o en curso: evacuar." }
             ]
           }
         }
@@ -327,11 +329,12 @@
         {
           "titulo": "En tres momentos",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🎒", "titulo": "Antes", "texto": "Plan familiar y mochila lista." },
-              { "icono": "🫨", "titulo": "Durante", "texto": "Protegerse; ante crecientes, subir a lo alto." },
-              { "icono": "📻", "titulo": "Después", "texto": "Ayudar, informarse y no volver a casas dañadas." }
+            "tipo": "escena",
+            "id": "antes-durante-despues",
+            "fases": [
+              { "id": "antes", "nombre": "Antes", "texto": "Plan familiar, ruta de evacuación y mochila lista." },
+              { "id": "durante", "nombre": "Durante", "texto": "Protegerse; ante una creciente, subir a lo alto." },
+              { "id": "despues", "nombre": "Después", "texto": "Ayudar, informarse y no volver a casas dañadas." }
             ]
           }
         },

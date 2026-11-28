@@ -71,9 +71,12 @@
         {
           "titulo": "Hoy y siempre",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "🌦️", "titulo": "Tiempo", "puntos": ["Ahora o hoy", "Cambia en horas", "«Hoy llueve»"] },
-            "der": { "icono": "📅", "titulo": "Clima", "puntos": ["Promedio de unos 30 años", "Cambia muy despacio", "«En abril suele llover»"] }
+            "tipo": "escena",
+            "id": "tiempo-clima",
+            "fases": [
+              { "id": "tiempo", "nombre": "Tiempo", "texto": "Lo que pasa ahora o hoy: cambia en horas. «Hoy llueve»." },
+              { "id": "clima", "nombre": "Clima", "texto": "El promedio de unos 30 años: cambia muy despacio. «En abril suele llover»." }
+            ]
           },
           "atajo": { "texto": "Más sobre esto: pisos térmicos", "tema": "factores-ecosistemas", "bloque": "pisos-termicos" }
         }
@@ -402,9 +405,13 @@
         {
           "titulo": "Dos caminos",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "🌱", "titulo": "Mitigar", "puntos": ["Energías limpias", "Frenar la tala", "Restaurar bosques", "Menos carro y desperdicio"] },
-            "der": { "icono": "☂️", "titulo": "Adaptarse", "puntos": ["Recoger agua lluvia", "Cultivos resistentes", "Proteger nacimientos", "No construir en riesgo"] }
+            "tipo": "escena",
+            "id": "mitigar-adaptar",
+            "fases": [
+              { "id": "problema", "nombre": "El problema", "texto": "Quemar combustibles y talar bosques suma CO₂ al aire y la Tierra se calienta." },
+              { "id": "mitigar", "nombre": "Mitigar", "texto": "Atacar la causa: energías limpias, frenar la tala, restaurar bosques, menos carro y desperdicio." },
+              { "id": "adaptarse", "nombre": "Adaptarse", "texto": "Prepararse para lo que ya cambió: recoger agua lluvia, cultivos resistentes, no construir en zonas de riesgo." }
+            ]
           }
         }
       ],

@@ -81,15 +81,16 @@
           "atajo": { "texto": "Más sobre esto: flujo de energía", "tema": "flujo-energia", "bloque": "productores-consumidores" }
         },
         {
-          "titulo": "Dónde están los átomos",
+          "titulo": "El viaje de un átomo",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🌫️", "titulo": "Atmósfera", "texto": "Gases como el CO₂ y el nitrógeno." },
-              { "icono": "🌊", "titulo": "Agua", "texto": "Océanos, ríos y lagos." },
-              { "icono": "🟫", "titulo": "Suelo", "texto": "Restos y sales minerales." },
-              { "icono": "🪨", "titulo": "Rocas", "texto": "El depósito más grande y más lento." },
-              { "icono": "🌿", "titulo": "Seres vivos", "texto": "Toman átomos y los devuelven." }
+            "tipo": "escena",
+            "id": "viaje-atomo",
+            "fases": [
+              { "id": "atmosfera", "nombre": "Atmósfera", "texto": "El carbono está en el aire como CO₂, junto con el nitrógeno y otros gases." },
+              { "id": "seres-vivos", "nombre": "Seres vivos", "texto": "La planta lo toma al hacer fotosíntesis; la vaca lo recibe al comérsela." },
+              { "id": "suelo", "nombre": "Suelo", "texto": "Hojas, restos y estiércol: los descomponedores lo devuelven al suelo y al aire." },
+              { "id": "agua", "nombre": "Agua", "texto": "Océanos, ríos y lagos guardan carbono disuelto." },
+              { "id": "rocas", "nombre": "Rocas", "texto": "El depósito más grande y más lento: puede quedar atrapado millones de años." }
             ]
           }
         }
