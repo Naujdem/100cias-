@@ -149,20 +149,24 @@
         {
           "titulo": "Dos tipos de mezcla",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "🥃", "titulo": "Homogénea", "puntos": ["Un solo aspecto", "Aguapanela, aire, tinto"] },
-            "der": { "icono": "🥗", "titulo": "Heterogénea", "puntos": ["Se ven las partes", "Sancocho, agua con aceite"] }
+            "tipo": "escena",
+            "id": "homogenea-heterogenea",
+            "fases": [
+              { "id": "homogenea", "nombre": "Homogénea", "texto": "Un solo aspecto: aguapanela, aire, tinto." },
+              { "id": "heterogenea", "nombre": "Heterogénea", "texto": "Se ven las partes: sancocho, agua con aceite." }
+            ]
           }
         },
         {
           "titulo": "¿Y la leche?",
           "nivel": "intermedio",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🥛", "titulo": "Coloide", "texto": "Partículas que no se ven, pero dispersan la luz." },
-              { "icono": "🔦", "titulo": "Efecto Tyndall", "texto": "El haz de luz se ve dentro del coloide." },
-              { "icono": "🌫️", "titulo": "Otros coloides", "texto": "Niebla, gelatina, mayonesa." }
+            "tipo": "escena",
+            "id": "tyndall",
+            "fases": [
+              { "id": "solucion", "nombre": "Solución", "texto": "Un haz de luz atraviesa el agua con sal sin verse." },
+              { "id": "coloide", "nombre": "Coloide", "texto": "En la leche diluida el haz se ve: es el efecto Tyndall." },
+              { "id": "niebla", "nombre": "Otros coloides", "texto": "Niebla, gelatina, mayonesa: en la niebla se ven los rayos de las luces." }
             ]
           }
         }

@@ -456,28 +456,13 @@
         {
           "titulo": "Cuatro familias famosas",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "💥",
-                "titulo": "Alcalinos (1)",
-                "texto": "1 e⁻ de valencia; muy reactivos."
-              },
-              {
-                "icono": "🦴",
-                "titulo": "Alcalinotérreos (2)",
-                "texto": "2 e⁻; calcio de huesos y cal."
-              },
-              {
-                "icono": "🧪",
-                "titulo": "Halógenos (17)",
-                "texto": "7 e⁻; forman sales."
-              },
-              {
-                "icono": "🎈",
-                "titulo": "Gases nobles (18)",
-                "texto": "Capa llena; casi no reaccionan."
-              }
+            "tipo": "escena",
+            "id": "familias-tabla",
+            "fases": [
+              { "id": "alcalinos", "nombre": "Alcalinos (1)", "texto": "1 e⁻ de valencia; muy reactivos." },
+              { "id": "alcalinoterreos", "nombre": "Alcalinotérreos (2)", "texto": "2 e⁻; calcio de huesos y cal." },
+              { "id": "halogenos", "nombre": "Halógenos (17)", "texto": "7 e⁻; forman sales." },
+              { "id": "nobles", "nombre": "Gases nobles (18)", "texto": "Capa llena; casi no reaccionan." }
             ]
           }
         },
@@ -508,23 +493,12 @@
         {
           "titulo": "Más allá de los cuatro",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🔩",
-                "titulo": "Transición",
-                "texto": "Hierro, cobre, oro, plata: los metales de uso diario."
-              },
-              {
-                "icono": "🧲",
-                "titulo": "Lantánidos",
-                "texto": "Imanes de parlantes y motores eléctricos."
-              },
-              {
-                "icono": "☢️",
-                "titulo": "Actínidos",
-                "texto": "Uranio y plutonio, radiactivos."
-              }
+            "tipo": "escena",
+            "id": "familias-tabla",
+            "fases": [
+              { "id": "transicion", "nombre": "Transición", "texto": "Hierro, cobre, oro, plata: los metales de uso diario." },
+              { "id": "lantanidos", "nombre": "Lantánidos", "texto": "Imanes de parlantes y motores eléctricos." },
+              { "id": "actinidos", "nombre": "Actínidos", "texto": "Uranio y plutonio, radiactivos." }
             ]
           },
           "nivel": "intermedio"

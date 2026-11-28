@@ -238,14 +238,15 @@
         {
           "titulo": "Propiedades que identifican",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🥄", "titulo": "Solubilidad", "texto": "La sal se disuelve en agua." },
-              { "icono": "🍯", "titulo": "Viscosidad", "texto": "La miel fluye despacio." },
-              { "icono": "💎", "titulo": "Dureza", "texto": "El diamante raya todo." },
-              { "icono": "⚡", "titulo": "Conductividad", "texto": "El cobre conduce la electricidad." },
-              { "icono": "🍫", "titulo": "Maleabilidad", "texto": "El aluminio forma láminas." },
-              { "icono": "🧵", "titulo": "Ductilidad", "texto": "El cobre forma hilos." }
+            "tipo": "escena",
+            "id": "propiedades-especificas",
+            "fases": [
+              { "id": "solubilidad", "nombre": "Solubilidad", "texto": "La sal se disuelve en agua." },
+              { "id": "viscosidad", "nombre": "Viscosidad", "texto": "La miel fluye despacio." },
+              { "id": "dureza", "nombre": "Dureza", "texto": "El diamante raya todo." },
+              { "id": "conductividad", "nombre": "Conductividad", "texto": "El cobre conduce la electricidad." },
+              { "id": "maleabilidad", "nombre": "Maleabilidad", "texto": "El aluminio forma láminas." },
+              { "id": "ductilidad", "nombre": "Ductilidad", "texto": "El cobre forma hilos." }
             ]
           }
         }

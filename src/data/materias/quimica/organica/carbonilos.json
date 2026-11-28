@@ -189,23 +189,12 @@
         {
           "titulo": "Mismo C₃H₆O",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "🧪",
-              "titulo": "Propanal",
-              "puntos": [
-                "CH₃–CH₂–CHO",
-                "Aldehído: C=O en la punta"
-              ]
-            },
-            "der": {
-              "icono": "💅",
-              "titulo": "Propanona",
-              "puntos": [
-                "CH₃–CO–CH₃",
-                "Cetona: C=O en medio"
-              ]
-            }
+            "tipo": "escena",
+            "id": "propanal-propanona",
+            "fases": [
+              { "id": "propanal", "nombre": "Propanal", "texto": "CH₃–CH₂–CHO: aldehído, C=O en la punta." },
+              { "id": "propanona", "nombre": "Propanona", "texto": "CH₃–CO–CH₃: cetona, C=O en medio." }
+            ]
           }
         },
         {
@@ -295,33 +284,14 @@
         {
           "titulo": "Ácidos de la casa",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🍶",
-                "titulo": "Acético",
-                "texto": "Vinagre"
-              },
-              {
-                "icono": "🐜",
-                "titulo": "Fórmico",
-                "texto": "Picadura de hormiga"
-              },
-              {
-                "icono": "🥛",
-                "titulo": "Láctico",
-                "texto": "Kumis y leche agria"
-              },
-              {
-                "icono": "🍋",
-                "titulo": "Cítrico",
-                "texto": "Limón y naranja"
-              },
-              {
-                "icono": "🧈",
-                "titulo": "Butírico",
-                "texto": "Mantequilla rancia"
-              }
+            "tipo": "escena",
+            "id": "acidos-casa",
+            "fases": [
+              { "id": "acetico", "nombre": "Acético", "texto": "Vinagre." },
+              { "id": "formico", "nombre": "Fórmico", "texto": "Picadura de hormiga." },
+              { "id": "lactico", "nombre": "Láctico", "texto": "Kumis y leche agria." },
+              { "id": "butirico", "nombre": "Butírico", "texto": "Mantequilla rancia." },
+              { "id": "se-suelta", "nombre": "Por qué es ácido", "texto": "En el agua suelta el H⁺ del –COOH. El cítrico del limón tiene tres." }
             ]
           },
           "atajo": {

@@ -6,6 +6,9 @@ const A = (n: string) => perezoso(() => import('./EscenasAmbienteVivas.tsx').the
 
 const B = (n: string) => perezoso(() => import('./EscenasCuerpoVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
 
+const C = (n: string) => perezoso(() => import('./EscenasQuimicaVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
+const D = (n: string) => perezoso(() => import('./EscenasOrganicaVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
+
 export const ESCENAS_VIVAS: Record<string, ComponentType<{ fase: string }>> = {
   'huella-hidrica': A('EscenaHuellaHidrica'),
   'viaje-atomo': A('EscenaViajeAtomo'),
@@ -34,4 +37,24 @@ export const ESCENAS_VIVAS: Record<string, ComponentType<{ fase: string }>> = {
   'barreras-reproductivas': B('EscenaBarrerasReproductivas'),
   'hardy-weinberg': B('EscenaHardyWeinberg'),
   'probabilidad-cruce': B('EscenaProbabilidadCruce'),
+  'homogenea-heterogenea': C('EscenaTiposMezcla'),
+  tyndall: C('EscenaTyndall'),
+  'propiedades-especificas': C('EscenaPropiedades'),
+  'quimica-casa': C('EscenaQuimicaCasa'),
+  'pictogramas-frasco': C('EscenaPictogramas'),
+  'metodo-cientifico': C('EscenaMetodo'),
+  'beneficio-cafe': C('EscenaBeneficioCafe'),
+  'enlace-coordinado': C('EscenaCoordinado'),
+  'proteccion-radiacion': C('EscenaProteccionRadiacion'),
+  'familias-tabla': C('EscenaFamiliasTabla'),
+  'familia-alcoholes': D('EscenaFamiliaAlcoholes'),
+  propanoles: D('EscenaPropanoles'),
+  'alcohol-fenol-eter': D('EscenaAlcoholFenolEter'),
+  halogenuros: D('EscenaHalogenuros'),
+  'propanal-propanona': D('EscenaPropanalPropanona'),
+  'acidos-casa': D('EscenaAcidosCasa'),
+  alcaloides: D('EscenaAlcaloides'),
+  nitrilos: D('EscenaNitrilos'),
+  'codigos-plastico': D('EscenaCodigosPlastico'),
+  polimerizacion: D('EscenaPolimerizacion'),
 }

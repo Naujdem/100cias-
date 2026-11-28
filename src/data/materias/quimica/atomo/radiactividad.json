@@ -520,28 +520,13 @@
         {
           "titulo": "Tres reglas",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "⏱️",
-                "titulo": "Tiempo",
-                "texto": "Menos tiempo cerca de la fuente."
-              },
-              {
-                "icono": "📏",
-                "titulo": "Distancia",
-                "texto": "Lejos, la dosis baja muy rápido."
-              },
-              {
-                "icono": "🧱",
-                "titulo": "Blindaje",
-                "texto": "Plomo, concreto o agua entre la fuente y tú."
-              },
-              {
-                "icono": "☢️",
-                "titulo": "El trébol",
-                "texto": "Si lo ves, no toques nada y avisa."
-              }
+            "tipo": "escena",
+            "id": "proteccion-radiacion",
+            "fases": [
+              { "id": "tiempo", "nombre": "Tiempo", "texto": "Menos tiempo cerca de la fuente." },
+              { "id": "distancia", "nombre": "Distancia", "texto": "Lejos, la dosis baja muy rápido." },
+              { "id": "blindaje", "nombre": "Blindaje", "texto": "Plomo, concreto o agua entre la fuente y tú." },
+              { "id": "trebol", "nombre": "El trébol", "texto": "Si lo ves, no toques nada y avisa." }
             ]
           }
         },

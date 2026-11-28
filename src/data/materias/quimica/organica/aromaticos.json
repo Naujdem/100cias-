@@ -296,33 +296,14 @@
         {
           "titulo": "Útiles y problemáticos",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "😴",
-                "titulo": "Cloroformo",
-                "texto": "CHCl₃: anestesia antigua"
-              },
-              {
-                "icono": "🍳",
-                "titulo": "Teflón",
-                "texto": "C y F: antiadherente"
-              },
-              {
-                "icono": "🚰",
-                "titulo": "PVC",
-                "texto": "Cloro en la cadena"
-              },
-              {
-                "icono": "🦟",
-                "titulo": "DDT",
-                "texto": "Insecticida que se acumula"
-              },
-              {
-                "icono": "❄️",
-                "titulo": "CFC",
-                "texto": "Neveras y aerosoles"
-              }
+            "tipo": "escena",
+            "id": "halogenuros",
+            "fases": [
+              { "id": "cloroformo", "nombre": "Cloroformo", "texto": "CHCl₃: anestesia antigua." },
+              { "id": "teflon", "nombre": "Teflón", "texto": "C y F: antiadherente." },
+              { "id": "pvc", "nombre": "PVC", "texto": "Cloro en la cadena." },
+              { "id": "ddt", "nombre": "DDT", "texto": "Insecticida que se acumula." },
+              { "id": "cfc", "nombre": "CFC", "texto": "Neveras y aerosoles." }
             ]
           }
         },

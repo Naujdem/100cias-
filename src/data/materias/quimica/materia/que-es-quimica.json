@@ -162,13 +162,14 @@
         {
           "titulo": "Química en todas partes",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🍳", "titulo": "Cocina", "texto": "Freír, hornear, fermentar, cuajar." },
-              { "icono": "🧼", "titulo": "Aseo", "texto": "Jabón, champú, blanqueador." },
-              { "icono": "💊", "titulo": "Salud", "texto": "Medicamentos y vacunas." },
-              { "icono": "🫁", "titulo": "Tu cuerpo", "texto": "Digestión y respiración." },
-              { "icono": "📱", "titulo": "Objetos", "texto": "Plásticos, metales, baterías." }
+            "tipo": "escena",
+            "id": "quimica-casa",
+            "fases": [
+              { "id": "cocina", "nombre": "Cocina", "texto": "Freír, hornear, fermentar, cuajar." },
+              { "id": "aseo", "nombre": "Aseo", "texto": "Jabón, champú, blanqueador." },
+              { "id": "salud", "nombre": "Salud", "texto": "Medicamentos y vacunas." },
+              { "id": "cuerpo", "nombre": "Tu cuerpo", "texto": "Digestión y respiración." },
+              { "id": "objetos", "nombre": "Objetos", "texto": "Plásticos, metales, baterías." }
             ]
           }
         },
@@ -331,13 +332,14 @@
         {
           "titulo": "Lee los pictogramas",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🔥", "titulo": "Inflamable", "texto": "Arde con facilidad: lejos del fuego." },
-              { "icono": "☠️", "titulo": "Tóxico", "texto": "Puede envenenar en poca cantidad." },
-              { "icono": "🫗", "titulo": "Corrosivo", "texto": "Quema la piel y daña metales." },
-              { "icono": "💥", "titulo": "Explosivo", "texto": "Puede estallar con golpes o calor." },
-              { "icono": "🐟", "titulo": "Peligro para el ambiente", "texto": "Daña a los seres del agua." }
+            "tipo": "escena",
+            "id": "pictogramas-frasco",
+            "fases": [
+              { "id": "inflamable", "nombre": "Inflamable", "texto": "Arde con facilidad: lejos del fuego." },
+              { "id": "toxico", "nombre": "Tóxico", "texto": "Puede envenenar en poca cantidad." },
+              { "id": "corrosivo", "nombre": "Corrosivo", "texto": "Quema la piel y daña metales." },
+              { "id": "explosivo", "nombre": "Explosivo", "texto": "Puede estallar con golpes o calor." },
+              { "id": "ambiente", "nombre": "Peligro para el ambiente", "texto": "Daña a los seres del agua." }
             ]
           }
         },
@@ -345,13 +347,14 @@
           "titulo": "Así se investiga",
           "nivel": "intermedio",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "❓", "titulo": "Pregunta" },
-              { "icono": "💡", "titulo": "Hipótesis" },
-              { "icono": "🧪", "titulo": "Experimento" },
-              { "icono": "👀", "titulo": "Observación y medida" },
-              { "icono": "📝", "titulo": "Conclusión" }
+            "tipo": "escena",
+            "id": "metodo-cientifico",
+            "fases": [
+              { "id": "pregunta", "nombre": "Pregunta", "texto": "Todo empieza con algo que queremos saber." },
+              { "id": "hipotesis", "nombre": "Hipótesis", "texto": "Una respuesta posible que se puede probar." },
+              { "id": "experimento", "nombre": "Experimento", "texto": "Se cambia una sola cosa a la vez." },
+              { "id": "observacion", "nombre": "Observación y medida", "texto": "Se anota lo que pasa, con números." },
+              { "id": "conclusion", "nombre": "Conclusión", "texto": "¿Se cumplió la hipótesis? Y aparecen preguntas nuevas." }
             ]
           }
         }

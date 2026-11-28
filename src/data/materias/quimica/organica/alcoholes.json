@@ -185,33 +185,14 @@
         {
           "titulo": "Familia de alcoholes",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "☠️",
-                "titulo": "Metanol",
-                "texto": "CH₃OH: tóxico, ceguera"
-              },
-              {
-                "icono": "🧴",
-                "titulo": "Etanol",
-                "texto": "Antiséptico y bebidas"
-              },
-              {
-                "icono": "🧼",
-                "titulo": "Isopropílico",
-                "texto": "Antiséptico al 70 %"
-              },
-              {
-                "icono": "🚗",
-                "titulo": "Etilenglicol",
-                "texto": "2 –OH: anticongelante"
-              },
-              {
-                "icono": "🧈",
-                "titulo": "Glicerina",
-                "texto": "3 –OH: cremas y jarabes"
-              }
+            "tipo": "escena",
+            "id": "familia-alcoholes",
+            "fases": [
+              { "id": "metanol", "nombre": "Metanol", "texto": "CH₃OH: tóxico, puede causar ceguera." },
+              { "id": "etanol", "nombre": "Etanol", "texto": "Antiséptico y el de las bebidas." },
+              { "id": "isopropilico", "nombre": "Isopropílico", "texto": "Antiséptico al 70 %." },
+              { "id": "etilenglicol", "nombre": "Etilenglicol", "texto": "2 –OH: anticongelante." },
+              { "id": "glicerina", "nombre": "Glicerina", "texto": "3 –OH: cremas y jarabes." }
             ]
           }
         },
@@ -298,23 +279,12 @@
         {
           "titulo": "Mismo C₃H₈O, otro lugar",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "1️⃣",
-              "titulo": "1-propanol",
-              "puntos": [
-                "CH₃–CH₂–CH₂–OH",
-                "El –OH en la punta"
-              ]
-            },
-            "der": {
-              "icono": "2️⃣",
-              "titulo": "2-propanol",
-              "puntos": [
-                "CH₃–CH(OH)–CH₃",
-                "Alcohol isopropílico"
-              ]
-            }
+            "tipo": "escena",
+            "id": "propanoles",
+            "fases": [
+              { "id": "1-propanol", "nombre": "1-propanol", "texto": "CH₃–CH₂–CH₂–OH: el –OH en la punta." },
+              { "id": "2-propanol", "nombre": "2-propanol", "texto": "CH₃–CH(OH)–CH₃: alcohol isopropílico." }
+            ]
           }
         },
         {
@@ -511,25 +481,13 @@
         {
           "titulo": "Alcohol, fenol, éter",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "🧪",
-              "titulo": "Alcohol vs fenol",
-              "puntos": [
-                "Alcohol: –OH en una cadena",
-                "Fenol: –OH en el anillo",
-                "El fenol es algo ácido"
-              ]
-            },
-            "der": {
-              "icono": "😴",
-              "titulo": "Éter",
-              "puntos": [
-                "R–O–R′",
-                "Sin –OH",
-                "Volátil e inflamable"
-              ]
-            }
+            "tipo": "escena",
+            "id": "alcohol-fenol-eter",
+            "fases": [
+              { "id": "alcohol", "nombre": "Alcohol", "texto": "–OH en una cadena." },
+              { "id": "fenol", "nombre": "Fenol", "texto": "–OH en el anillo; es algo ácido." },
+              { "id": "eter", "nombre": "Éter", "texto": "R–O–R′, sin –OH; volátil e inflamable." }
+            ]
           }
         },
         {
