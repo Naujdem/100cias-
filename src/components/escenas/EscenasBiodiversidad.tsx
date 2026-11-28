@@ -1,3 +1,4 @@
+import { Icono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 7 (Biodiversidad).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -16,7 +17,7 @@ function Tarjeta({ x, y, ic, t, s, w = 108 }: { x: number; y: number; ic: string
   return (
     <g>
       <rect x={x - w / 2} y={y} width={w} height="104" rx="12" fill="#fff" stroke="#ddd" strokeWidth="2" />
-      <text x={x} y={y + 42} textAnchor="middle" fontSize="30">{ic}</text>
+      <Icono e={ic as string} x={x} y={y + 42} s={30} />
       <Texto x={x} y={y + 70} t={t} s={11} />
       {s && <Texto x={x} y={y + 88} t={s} s={9} peso={600} />}
     </g>
@@ -43,7 +44,7 @@ export function EscenaBiodiversidadNiveles({ fase }: { fase: string }) {
         <Texto x={200} y={230} t="Maíces criollos: la misma especie, muchos colores y sabores" s={11} peso={600} />
       </g>
       <g style={ver(i === 1)}>
-        {['🦜', '🐸', '🦋', '🐒', '🌺', '🐢', '🦎', '🍄', '🐟', '🦉', '🐜', '🌴'].map((e, k) => <text key={e} x={60 + (k % 6) * 56} y={110 + Math.floor(k / 6) * 70} textAnchor="middle" fontSize="34">{e}</text>)}
+        {['🦜', '🐸', '🦋', '🐒', '🌺', '🐢', '🦎', '🍄', '🐟', '🦉', '🐜', '🌴'].map((e, k) => <Icono key={e} e={e as string} x={60 + (k % 6) * 56} y={110 + Math.floor(k / 6) * 70} s={34} />)}
         <Texto x={200} y={256} t="Riqueza de especies: cuántas especies distintas hay" s={11} peso={600} />
       </g>
       <g style={ver(i === 2)}>
@@ -71,18 +72,18 @@ export function EscenaMegadiversa({ fase }: { fase: string }) {
         <Texto x={200} y={230} t="Es uno de los países megadiversos del mundo" c={VERDE} s={12} />
       </g>
       <g style={ver(i === 1)}>
-        <text x="200" y="130" textAnchor="middle" fontSize="70">🐦</text>
+        <Icono e="🐦" x={200} y={130} s={70} mueve />
         <Texto x={200} y={180} t="Más de 1900 especies de aves" c={VERDE} s={18} />
         <Texto x={200} y={204} t="el país con más aves del mundo" s={12} />
       </g>
       <g style={ver(i === 2)}>
-        <text x="200" y="130" textAnchor="middle" fontSize="70">🌸</text>
+        <Icono e="🌸" x={200} y={130} s={70} mueve />
         <Texto x={200} y={180} t="Más de 4000 especies de orquídeas" c={MOR} s={18} />
         <Texto x={200} y={204} t="también el primer lugar del mundo" s={12} />
         <Texto x={200} y={226} t="y entre los primeros en anfibios, mariposas y plantas" s={11} peso={600} />
       </g>
       <g style={ver(i === 3)}>
-        <text x="200" y="130" textAnchor="middle" fontSize="70">🐸</text>
+        <Icono e="🐸" x={200} y={130} s={70} mueve />
         <Texto x={200} y={180} t="Especies endémicas" c={ROJO} s={18} />
         <Texto x={200} y={204} t="solo viven en un lugar del mundo:" s={12} />
         <Texto x={200} y={222} t="si desaparecen de allí, desaparecen para siempre" s={12} />
@@ -110,7 +111,7 @@ export function EscenaAmenazas({ fase }: { fase: string }) {
       {datos.map(([ic, t, s], k) => (
         <g key={t} style={{ transition: suave, opacity: k <= i ? (k === i ? 1 : 0.45) : 0.1 }}>
           <rect x="30" y={56 + k * 56} width="340" height="48" rx="10" fill="#fff" stroke={k === i ? ROJO : '#ddd'} strokeWidth="2" />
-          <text x="56" y={88 + k * 56} textAnchor="middle" fontSize="24">{ic}</text>
+          <Icono e={ic as string} x={56} y={88 + k * 56} s={24} />
           <text x="84" y={78 + k * 56} fontSize="12" fontWeight="900" fill={TINTA}>{t}</text>
           <text x="84" y={94 + k * 56} fontSize="10" fontWeight="600" fill={TINTA}>{s}</text>
         </g>
@@ -130,7 +131,7 @@ export function EscenaConservar({ fase }: { fase: string }) {
       {fondo('#eef4ee')}
       <g style={ver(i === 0)}>
         <Texto x={200} y={36} t="Áreas protegidas" c={VERDE} s={13} />
-        <text x="200" y="130" textAnchor="middle" fontSize="64">🏞️</text>
+        <Icono e="🏞️" x={200} y={130} s={64} mueve />
         <Texto x={200} y={176} t="Colombia tiene más de 60 parques nacionales y otras áreas" s={11} />
         <Texto x={200} y={196} t="El primero (1960): Cueva de los Guácharos, en el Huila" c={MOR} s={11} />
       </g>
@@ -138,19 +139,19 @@ export function EscenaConservar({ fase }: { fase: string }) {
         <Texto x={200} y={36} t="Corredores biológicos" c={VERDE} s={13} />
         <circle cx="90" cy="150" r="50" fill="#6aa864" /><circle cx="310" cy="150" r="50" fill="#6aa864" />
         <rect x="136" y="138" width="128" height="24" fill="#8ab878" />
-        <text x="200" y="156" textAnchor="middle" fontSize="18">🐆➡️</text>
+        <g><Icono e="🐆" x={0} y={6} s={26} /><animateMotion dur="4s" repeatCount="indefinite" path="M70 150 L330 150" /></g>
         <Texto x={200} y={236} t="Franjas de bosque que unen parches para que los animales pasen" s={11} />
       </g>
       <g style={ver(i === 2)}>
         <Texto x={200} y={36} t="Guardar semillas y saberes" c={VERDE} s={13} />
-        <text x="200" y="130" textAnchor="middle" fontSize="64">🌽</text>
+        <Icono e="🌽" x={200} y={130} s={64} mueve />
         <Texto x={200} y={176} t="Bancos de semillas y casas de semillas campesinas" s={11} />
         <Texto x={200} y={194} t="conservan la diversidad genética de los cultivos" s={11} />
       </g>
       <g style={ver(i === 3)}>
         <Texto x={200} y={36} t="Lo que podemos hacer" c={VERDE} s={13} />
         {[['🌱', 'sembrar nativas'], ['🚫', 'no comprar fauna'], ['💧', 'cuidar quebradas'], ['🔍', 'registrar especies']].map(([ic, t], k) => (
-          <g key={t}><rect x={22 + k * 92} y="80" width="84" height="100" rx="12" fill="#fff" stroke="#ddd" strokeWidth="2" /><text x={64 + k * 92} y="124" textAnchor="middle" fontSize="28">{ic}</text><Texto x={64 + k * 92} y={160} t={t} s={9} /></g>
+          <g key={t}><rect x={22 + k * 92} y="80" width="84" height="100" rx="12" fill="#fff" stroke="#ddd" strokeWidth="2" /><Icono e={ic as string} x={64 + k * 92} y={124} s={28} /><Texto x={64 + k * 92} y={160} t={t} s={9} /></g>
         ))}
       </g>
     </svg>
