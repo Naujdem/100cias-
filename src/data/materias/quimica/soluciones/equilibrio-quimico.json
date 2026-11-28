@@ -398,28 +398,13 @@
         {
           "titulo": "Leer el número",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🎁",
-                "titulo": "K ≫ 1",
-                "texto": "Casi todo es producto."
-              },
-              {
-                "icono": "🧱",
-                "titulo": "K ≪ 1",
-                "texto": "Casi todo es reactivo."
-              },
-              {
-                "icono": "➡️",
-                "titulo": "Q < K",
-                "texto": "Avanza hacia productos."
-              },
-              {
-                "icono": "⬅️",
-                "titulo": "Q > K",
-                "texto": "Retrocede hacia reactivos."
-              }
+            "tipo": "escena",
+            "id": "leer-k",
+            "fases": [
+              { "id": "k-grande", "nombre": "K ≫ 1", "texto": "Casi todo es producto." },
+              { "id": "k-pequena", "nombre": "K ≪ 1", "texto": "Casi todo es reactivo." },
+              { "id": "q-menor", "nombre": "Q < K", "texto": "Avanza hacia productos." },
+              { "id": "q-mayor", "nombre": "Q > K", "texto": "Retrocede hacia reactivos." }
             ]
           }
         }

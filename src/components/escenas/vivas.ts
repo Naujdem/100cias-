@@ -9,6 +9,8 @@ const B = (n: string) => perezoso(() => import('./EscenasCuerpoVivas.tsx').then(
 const C = (n: string) => perezoso(() => import('./EscenasQuimicaVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
 const D = (n: string) => perezoso(() => import('./EscenasOrganicaVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
 
+const E = (n: string) => perezoso(() => import('./EscenasReaccionesVivas.tsx').then((m) => ({ default: (m as unknown as Record<string, ComponentType<{ fase: string }>>)[n] })))
+
 export const ESCENAS_VIVAS: Record<string, ComponentType<{ fase: string }>> = {
   'huella-hidrica': A('EscenaHuellaHidrica'),
   'viaje-atomo': A('EscenaViajeAtomo'),
@@ -57,4 +59,16 @@ export const ESCENAS_VIVAS: Record<string, ComponentType<{ fase: string }>> = {
   nitrilos: D('EscenaNitrilos'),
   'codigos-plastico': D('EscenaCodigosPlastico'),
   polimerizacion: D('EscenaPolimerizacion'),
+  'sal-acida': E('EscenaSalAcida'),
+  'redox-alto-horno': E('EscenaRedoxAltoHorno'),
+  'formula-empirica': E('EscenaFormulaEmpirica'),
+  rendimiento: E('EscenaRendimiento'),
+  'triangulo-richter': E('EscenaRichter'),
+  'tres-nombres': E('EscenaTresNombres'),
+  'oxido-peroxido': E('EscenaOxidoPeroxido'),
+  'exo-endo': E('EscenaExoEndo'),
+  'tres-porcentajes': E('EscenaTresPorcentajes'),
+  equivalentes: E('EscenaEquivalentes'),
+  'leer-k': E('EscenaLeerK'),
+  'tres-leyes-gases': E('EscenaTresLeyesGases'),
 }

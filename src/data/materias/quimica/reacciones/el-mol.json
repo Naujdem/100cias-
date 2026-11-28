@@ -432,28 +432,13 @@
         {
           "titulo": "De porcentajes a fórmula",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "1️⃣",
-                "titulo": "En 100 g",
-                "texto": "40 g C · 6,7 g H · 53,3 g O"
-              },
-              {
-                "icono": "2️⃣",
-                "titulo": "A moles",
-                "texto": "3,33 · 6,7 · 3,33"
-              },
-              {
-                "icono": "3️⃣",
-                "titulo": "÷ el menor",
-                "texto": "1 : 2 : 1 → CH₂O"
-              },
-              {
-                "icono": "4️⃣",
-                "titulo": "Molecular",
-                "texto": "180 ÷ 30 = 6 → C₆H₁₂O₆"
-              }
+            "tipo": "escena",
+            "id": "formula-empirica",
+            "fases": [
+              { "id": "cien-gramos", "nombre": "En 100 g", "texto": "40 g C · 6,7 g H · 53,3 g O." },
+              { "id": "moles", "nombre": "A moles", "texto": "3,33 · 6,7 · 3,33." },
+              { "id": "dividir", "nombre": "÷ el menor", "texto": "1 : 2 : 1 → CH₂O." },
+              { "id": "molecular", "nombre": "Molecular", "texto": "180 ÷ 30 = 6 → C₆H₁₂O₆." }
             ]
           }
         },
