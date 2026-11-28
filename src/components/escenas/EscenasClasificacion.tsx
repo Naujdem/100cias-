@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 1, tema 5 (Clasificación de la materia).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease'
@@ -6,7 +7,7 @@ const ROJO = '#c43c3c'
 const AZUL = '#2f6db3'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 
 /* ── Elemento, compuesto y mezcla vistos por dentro ───────────────────── */

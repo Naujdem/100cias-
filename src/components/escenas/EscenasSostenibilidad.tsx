@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escena viva del área 5, tema 9 (Sostenibilidad y acción ambiental): los pasos de un proyecto ambiental de aula,
 // como un camino que se recorre parada a parada.
 
@@ -6,7 +7,7 @@ const TINTA = '#3a3a3a'
 const VERDE = '#3f9a5a'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 
 const PASOS = [
@@ -34,7 +35,7 @@ export function EscenaProyectoAula({ fase }: { fase: string }) {
       {PASOS.map((p, k) => (
         <g key={p.id} style={{ transition: suave, opacity: k <= i ? 1 : 0.35 }}>
           <circle cx={p.x} cy={p.y} r={k === i ? 26 : 20} fill={k < i ? '#dff0d8' : '#fff'} stroke={k <= i ? VERDE : '#aaa'} strokeWidth="3" style={{ transition: suave }} />
-          <text x={p.x} y={p.y + 8} textAnchor="middle" fontSize={k === i ? 24 : 18}>{k < i ? '✓' : p.ic}</text>
+          <Icono e={String(k < i ? '✓' : p.ic)} x={p.x} y={p.y + 8} s={k === i ? 24 : 18} />
           <T x={p.x} y={p.y + 44} t={p.n} s={10} c={k === i ? VERDE : TINTA} />
         </g>
       ))}

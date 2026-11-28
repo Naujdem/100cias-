@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 5 (Sistema inmune).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -10,7 +11,7 @@ const MORADO = '#7a4a9a'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -33,7 +34,7 @@ export function EscenaInmLineas({ fase }: { fase: string }) {
       <circle cx="200" cy="160" r="120" fill="none" stroke="#c9a070" strokeWidth={i >= 1 ? 12 : 2} style={{ transition: suave }} />
       <circle cx="200" cy="160" r="80" fill="none" stroke={ROJO} strokeWidth="6" strokeDasharray="10 6" style={{ transition: suave, opacity: i >= 2 ? 1 : 0 }} />
       <circle cx="200" cy="160" r="42" fill="none" stroke={MORADO} strokeWidth="6" style={{ transition: suave, opacity: i >= 3 ? 1 : 0 }} />
-      <text x="200" y="172" textAnchor="middle" fontSize="30">🧍</text>
+      <Icono e="🧍" x={200} y={172} s={30} />
       {[[40, 50], [360, 70], [30, 250], [370, 260], [120, 30]].map(([x, y], k) => (
         <g key={k} style={{ transition: suave, transform: `translate(${i >= 1 ? 0 : (200 - x) * 0.35}px, ${i >= 1 ? 0 : (160 - y) * 0.35}px)` }}>
           <Bacteria x={x} y={y} />
@@ -158,12 +159,12 @@ export function EscenaInmVacuna({ fase }: { fase: string }) {
       </Ver>
       <Ver si={i >= 1}>
         <path d={`M 60 ${yA(0)} C 110 ${yA(0)} 120 ${yA(45)} 160 ${yA(45)} S 200 ${yA(25)} 230 ${yA(22)}`} fill="none" stroke={AZUL} strokeWidth="4" />
-        <text x="70" y="90" fontSize="22">💉</text>
+        <Icono e="💉" x={70 + (22) / 2} y={90} s={22} />
         <T x={130} y={yA(50) - 8} t="vacuna: microbio muerto o una parte" c={AZUL} s={10} />
       </Ver>
       <Ver si={i >= 2}>
         <path d={`M 230 ${yA(22)} C 245 ${yA(22)} 250 ${yA(105)} 275 ${yA(105)} S 330 ${yA(80)} 370 ${yA(78)}`} fill="none" stroke={MORADO} strokeWidth="5" />
-        <text x="236" y="90" fontSize="20">🦠</text>
+        <Icono e="🦠" x={236 + (20) / 2} y={90} s={20} />
         <T x={300} y={yA(105) - 10} t="segunda vez: rápida y fuerte" c={MORADO} s={11} />
         <T x={200} y={30} t="La memoria responde antes de que te enfermes" c={MORADO} s={12} />
       </Ver>

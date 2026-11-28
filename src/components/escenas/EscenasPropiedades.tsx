@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 1, tema 2 (Propiedades de la materia).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, y 1.1s ease, height 1.1s ease'
@@ -7,7 +8,7 @@ const AZUL = '#2f6db3'
 const ROJO = '#c43c3c'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -74,7 +75,7 @@ export function EscenaColumnaDensidad({ fase }: { fase: string }) {
       ))}
       <path d="M 140 70 V 250 H 260 V 70" fill="none" stroke="#888" strokeWidth="3" />
       <Ver si={i === 2}>
-        <text x="175" y="104" textAnchor="middle" fontSize="20">🍾</text>
+        <Icono e="🍾" x={175} y={104} s={20} />
         <T x={70} y={100} t="corcho: flota en todo" s={10} />
         <circle cx="225" cy="196" r="9" fill="#d8b56a" stroke="#8a6a2a" />
         <T x={70} y={196} t="uva: entre agua y miel" s={10} />
@@ -106,7 +107,7 @@ export function EscenaHervirAltura({ fase }: { fase: string }) {
       <path d="M 270 98 L 300 70 L 330 106 Q 300 96 270 98 Z" fill="#fff" />
       <rect x="-10" y="258" width="60" height="50" fill="#5b9bd5" />
       <g style={{ transition: suave, transform: `translate(${datos.x}px, ${datos.y - 30}px)` }}>
-        <text x="0" y="0" textAnchor="middle" fontSize="28">♨️</text>
+        <Icono e="♨️" x={0} y={0} s={28} />
       </g>
       <rect x="20" y="52" width="170" height="62" rx="8" fill="#fff" opacity="0.92" />
       <T x={105} y={72} t={`${datos.lugar} (${datos.alt})`} s={11} />

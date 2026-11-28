@@ -1,6 +1,7 @@
 // Escenas vivas del área 3 (Relaciones ecosistémicas), tema 1: qué es la ecología, niveles ecológicos (zoom
 // desde un frailejón hasta la biosfera) y hábitat y nicho.
 import type { ReactNode } from 'react'
+import { conIcono } from './Iconos.tsx'
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
 const ver = (si: boolean, mover = 'none', quieto = 'none') => ({ transition: suave, opacity: si ? 1 : 0, transform: si ? mover : quieto })
@@ -14,7 +15,7 @@ const TINTA = '#3a3a3a'
 const ROJO = '#c43c3c'
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /* ── seres del páramo ─────────────────────────────────────────────────── */

@@ -1,3 +1,4 @@
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 4, tema 4: soluciones.
 
 const suave = 'all 1.1s cubic-bezier(.45,.05,.25,1)'
@@ -12,7 +13,7 @@ const AGUA = '#cfe4f4'
 const NA = '#a17fd1', CL = '#7dc47d', O = '#e2685c'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 // Vaso visto de frente: devuelve el contorno y el agua.
 function Vaso({ x, y = 70, w = 100, h = 140, liquido = AGUA, fondo = 0, color = '#fff' }: { x: number; y?: number; w?: number; h?: number; liquido?: string; fondo?: number; color?: string }) {
@@ -152,7 +153,7 @@ export function EscenaCurvasSolubilidad({ fase }: { fase: string }) {
       <g style={ver(i <= 1)}>
         <line x1={X0} y1={Y0 + H} x2={X0 + W} y2={Y0 + H} stroke={TINTA} /><line x1={X0} y1={Y0} x2={X0} y2={Y0 + H} stroke={TINTA} />
         {[0, 50, 100].map((t) => <text key={t} x={px(t)} y={Y0 + H + 14} textAnchor="middle" fontSize="10">{t} °C</text>)}
-        {[0, 100, 200].map((g) => <text key={g} x={X0 - 6} y={py(g) + 4} textAnchor="end" fontSize="10">{g}</text>)}
+        {[0, 100, 200].map((g) => <Icono key={g} e={String(g)} x={X0 - 6} y={py(g) + 4} s={10} />)}
         <text x="20" y={Y0 + H / 2} fontSize="10" fontWeight="700" transform={`rotate(-90 20 ${Y0 + H / 2})`} textAnchor="middle">g por 100 g de agua</text>
         <polyline points={linea(NACL)} fill="none" stroke={NA} strokeWidth="3" />
         <text x={px(100) + 4} y={py(39) + 4} fontSize="11" fontWeight="800" fill={NA}>NaCl</text>

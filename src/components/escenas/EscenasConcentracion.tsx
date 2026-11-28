@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 4, tema 5: concentración de las soluciones.
 
 const suave = 'all 1.1s cubic-bezier(.45,.05,.25,1)'
@@ -11,7 +12,7 @@ const VERDE = '#4f8a3c'
 const COBRE = (a: number) => `rgba(40, 110, 200, ${a})`
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Vaso({ x, y = 70, w = 90, h = 130, nivel = 1, color }: { x: number; y?: number; w?: number; h?: number; nivel?: number; color: string }) {
   const alto = (h - 10) * nivel

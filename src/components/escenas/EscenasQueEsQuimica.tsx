@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 1, tema 1 (¿Qué es la química?).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease'
@@ -8,7 +9,7 @@ const ROJO = '#c43c3c'
 const CAFE = '#6b4226'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -89,14 +90,14 @@ export function EscenaCafeQuimica({ fase }: { fase: string }) {
       </Ver>
       {/* patio de secado con sol */}
       <Ver si={i === 2}>
-        <text x="330" y="90" textAnchor="middle" fontSize="44">☀️</text>
+        <Icono e="☀️" x={330} y={90} s={44} />
         <rect x="70" y="235" width="260" height="15" fill="#c9b48a" />
         {[110, 150, 190, 230, 270].map((x) => <path key={x} d={`M ${x} 210 q 5 -15 0 -30`} stroke="#9ab" strokeWidth="3" fill="none" />)}
         <T x={200} y={160} t="el agua se evapora" c={AZUL} />
       </Ver>
       {/* tostadora */}
       <Ver si={i === 3}>
-        <text x="200" y="245" textAnchor="middle" fontSize="40">🔥</text>
+        <Icono e="🔥" x={200} y={245} s={40} />
         <T x={200} y={110} t="el calor crea cientos de sustancias nuevas" c={ROJO} />
       </Ver>
       {/* la taza */}

@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 5, tema 4 (Clima y cambio climático).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease'
@@ -8,7 +9,7 @@ const AZUL = '#2f7fc1'
 const fondo = (c: string) => <rect x="-1500" y="-1500" width="3400" height="3300" fill={c} style={{ transition: 'fill 0.8s' }} />
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -95,9 +96,9 @@ export function EscenaEnos({ fase }: { fase: string }) {
       <T x={95} y={180} t={['Pacífico normal', 'Pacífico más caliente', 'Pacífico más frío'][i]} c="#fff" s={12} />
       <path d="M 200 60 C 260 70 320 60 380 90 L 390 300 L 230 300 C 220 220 210 140 200 60 Z" fill="#8ab06a" />
       <T x={300} y={120} t="Colombia" s={13} />
-      <Ver si={i === 0}><text x="300" y="180" textAnchor="middle" fontSize="34">🌦️</text><T x={300} y={230} t="lluvias normales" /></Ver>
-      <Ver si={i === 1}><text x="275" y="180" textAnchor="middle" fontSize="30">☀️</text><text x="330" y="185" textAnchor="middle" fontSize="26">🔥</text><T x={300} y={230} t="sequía, incendios, ríos bajos" c={ROJO} /></Ver>
-      <Ver si={i === 2}><text x="275" y="180" textAnchor="middle" fontSize="30">🌧️</text><text x="330" y="185" textAnchor="middle" fontSize="26">🌊</text><T x={300} y={230} t="lluvias fuertes, inundaciones" c={AZUL} /></Ver>
+      <Ver si={i === 0}><Icono e="🌦️" x={300} y={180} s={34} /><T x={300} y={230} t="lluvias normales" /></Ver>
+      <Ver si={i === 1}><Icono e="☀️" x={275} y={180} s={30} /><Icono e="🔥" x={330} y={185} s={26} /><T x={300} y={230} t="sequía, incendios, ríos bajos" c={ROJO} /></Ver>
+      <Ver si={i === 2}><Icono e="🌧️" x={275} y={180} s={30} /><Icono e="🌊" x={330} y={185} s={26} /><T x={300} y={230} t="lluvias fuertes, inundaciones" c={AZUL} /></Ver>
       <T x={200} y={36} t={['condiciones normales', 'El Niño', 'La Niña'][i]} c={[TINTA, ROJO, AZUL][i]} s={16} />
     </svg>
   )

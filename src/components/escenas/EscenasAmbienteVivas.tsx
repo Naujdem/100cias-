@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { Lienzo, idx, suave } from './Molecula.tsx'
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas del área 5 de biología (dinámicas ambientales) que reemplazan tarjetas con emojis (28 nov 2026).
 
 const TINTA = '#3a3a3a'
@@ -9,7 +10,7 @@ const VERDE = '#4f8a3c'
 
 /** texto con borde blanco, legible sobre el dibujo */
 export function Tx({ x, y, t, c = TINTA, s = 12, peso = 800, a = 'middle' }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number; a?: 'start' | 'middle' | 'end' }) {
-  return <text x={x} y={y} textAnchor={a} fontSize={s} fontWeight={peso} fill={c} stroke={c === '#fff' ? '#1a1a1a' : '#fff'} strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor={a} fontSize={s} fontWeight={peso} fill={c} stroke={c === '#fff' ? '#1a1a1a' : '#fff'} strokeWidth="3" paintOrder="stroke">{tt}</text>, a)
 }
 export function G({ si, children, o = 0 }: { si: boolean; children: ReactNode; o?: number }) {
   return <g style={{ transition: 'opacity 0.8s ease', opacity: si ? 1 : o }}>{children}</g>

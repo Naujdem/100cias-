@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 7 (Sistema endocrino).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -11,7 +12,7 @@ const NARANJA = '#e08a2e'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -145,9 +146,9 @@ export function EscenaEndEstres({ fase }: { fase: string }) {
   return (
     <svg viewBox="0 0 400 300" role="img" aria-label={`El estrés: ${fase}`} className="h-full w-full">
       <rect x="-1500" y="-1500" width="3400" height="3300" fill={i === 3 ? '#e6f2ea' : FONDO} style={{ transition: suave }} />
-      <text x="70" y="130" textAnchor="middle" fontSize="60" style={{ transition: suave, opacity: i <= 2 ? 1 : 0.2 }}>🐕</text>
+      <g style={{ transition: suave, opacity: i <= 2 ? 1 : 0.2 }}><Icono e="🐕" x={70} y={130} s={60} /></g>
       <T x={70} y={160} t="¡GUAU!" c={ROJO} s={14} />
-      <text x="230" y="150" textAnchor="middle" fontSize="70">{i === 0 ? '😨' : i === 3 ? '😌' : '😳'}</text>
+      <Icono e={String(i === 0 ? '😨' : i === 3 ? '😌' : '😳')} x={230} y={150} s={70} />
       <Ver si={i >= 1 && i <= 2}>
         <T x={230} y={190} t="suprarrenales → ADRENALINA" c={NARANJA} s={12} />
       </Ver>

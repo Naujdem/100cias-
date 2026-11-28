@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 3, tema 5: balanceo de ecuaciones.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -11,7 +12,7 @@ const VERDE = '#4f8a3c'
 const O = '#e2685c', H = '#f0f0f0'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 const B = ({ x, y, r, c, t }: { x: number; y: number; r: number; c: string; t: string }) => (
   <g><circle cx={x} cy={y} r={r} fill={c} stroke={TINTA} strokeWidth="1.2" /><T x={x} y={y + 4} t={t} s={10} /></g>

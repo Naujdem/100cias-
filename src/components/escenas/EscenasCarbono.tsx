@@ -1,5 +1,6 @@
 // Escenas vivas de Química, área 5 (orgánica), tema 1: el carbono y sus compuestos.
 import { Molecula, construir, cadena, hexagono, MOLS, Lienzo, T, ver, idx, suave, Zigzag, ROJO, AZUL, VERDE, TINTA } from './Molecula.tsx'
+import { Icono } from './Iconos.tsx'
 
 /* ── De la fuerza vital a Wöhler ── */
 
@@ -10,9 +11,9 @@ export function EscenaWohler({ fase }: { fase: string }) {
   return (
     <Lienzo etiqueta={`Wöhler y la urea: ${fase}`}>
       <g style={ver(i === 0)}>
-        <text x="90" y="150" fontSize="60" textAnchor="middle">🌿</text>
-        <text x="200" y="150" fontSize="60" textAnchor="middle">🐄</text>
-        <text x="310" y="150" fontSize="60" textAnchor="middle">🍯</text>
+        <Icono e="🌿" x={90} y={150} s={60} />
+        <Icono e="🐄" x={200} y={150} s={60} />
+        <Icono e="🍯" x={310} y={150} s={60} />
         <T x={200} y={210} t="«Solo la vida puede fabricar sustancias orgánicas»" s={13} />
         <T x={200} y={232} t="(teoría de la fuerza vital)" s={11} peso={600} />
       </g>
@@ -28,7 +29,7 @@ export function EscenaWohler({ fase }: { fase: string }) {
       </g>
       <g style={ver(i === 2)}>
         {[['⛽', 'combustibles'], ['💊', 'medicamentos'], ['🧴', 'plásticos'], ['🎨', 'colorantes'], ['🧬', 'vida']].map(([e, n], k) => (
-          <g key={n}><text x={60 + k * 70} y="135" fontSize="38" textAnchor="middle">{e}</text><T x={60 + k * 70} y={165} t={n} s={11} peso={600} /></g>
+          <g key={n}><Icono e={String(e)} x={60 + k * 70} y={135} s={38} /><T x={60 + k * 70} y={165} t={n} s={11} peso={600} /></g>
         ))}
         <T x={200} y={70} t="Química orgánica = química de los compuestos del carbono" s={14} c={VERDE} />
         <T x={200} y={220} t="(menos CO₂, carbonatos y cianuros, que van con la inorgánica)" s={11} peso={600} />

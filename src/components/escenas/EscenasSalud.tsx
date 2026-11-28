@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 9 (Cuerpo y salud) y tema 10 (Reproducción humana).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -11,7 +12,7 @@ const ROSA = '#d87a9a'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -33,10 +34,10 @@ export function EscenaSaludPlato({ fase }: { fase: string }) {
     <svg viewBox="0 0 400 300" role="img" aria-label={`El plato saludable: ${fase}`} className="h-full w-full">
       <rect x="-1500" y="-1500" width="3400" height="3300" fill={FONDO} />
       <circle cx="170" cy="155" r="108" fill="#fff" stroke="#ccc" strokeWidth="4" />
-      <g style={{ transition: suave, opacity: i >= 1 ? 1 : 0 }}><path d={arco(Math.PI / 2, Math.PI * 1.5)} fill="#8cc87a" /><text x="120" y="160" textAnchor="middle" fontSize="30">🥦🍌</text></g>
-      <g style={{ transition: suave, opacity: i >= 2 ? 1 : 0 }}><path d={arco(Math.PI * 1.5, Math.PI * 2)} fill="#e8c26a" /><text x="205" y="125" textAnchor="middle" fontSize="26">🍚</text></g>
-      <g style={{ transition: suave, opacity: i >= 3 ? 1 : 0 }}><path d={arco(0, Math.PI / 2)} fill="#d88a7a" /><text x="205" y="200" textAnchor="middle" fontSize="26">🫘🥚</text></g>
-      <Ver si={i >= 4}><text x="320" y="130" textAnchor="middle" fontSize="44">🥛</text><T x={320} y={165} t="agua para tomar" c={AZUL} s={11} /></Ver>
+      <g style={{ transition: suave, opacity: i >= 1 ? 1 : 0 }}><path d={arco(Math.PI / 2, Math.PI * 1.5)} fill="#8cc87a" /><Icono e="🥦🍌" x={120} y={160} s={30} /></g>
+      <g style={{ transition: suave, opacity: i >= 2 ? 1 : 0 }}><path d={arco(Math.PI * 1.5, Math.PI * 2)} fill="#e8c26a" /><Icono e="🍚" x={205} y={125} s={26} /></g>
+      <g style={{ transition: suave, opacity: i >= 3 ? 1 : 0 }}><path d={arco(0, Math.PI / 2)} fill="#d88a7a" /><Icono e="🫘🥚" x={205} y={200} s={26} /></g>
+      <Ver si={i >= 4}><Icono e="🥛" x={320} y={130} s={44} /><T x={320} y={165} t="agua para tomar" c={AZUL} s={11} /></Ver>
       <T x={200} y={24} t={['¿Cómo armar un plato completo?', 'La mitad: verduras y frutas', 'Un cuarto: cereales, tubérculos o plátano', 'Un cuarto: proteínas (fríjol, huevo, carne)', 'Y agua en vez de bebidas azucaradas'][i]} c={VERDE} s={13} />
     </svg>
   )
@@ -56,7 +57,7 @@ export function EscenaSaludSueno({ fase }: { fase: string }) {
       <path d="M 40 80 C 90 80 100 210 150 210 C 200 210 210 120 250 120 C 290 120 300 200 320 200 C 340 200 345 80 360 70" fill="none" stroke="#9cc8ec" strokeWidth="4" opacity="0.7" />
       <circle cx={xs[i]} cy={ys[i]} r="10" fill="#f2d47a" style={{ transition: 'cx 1.2s ease, cy 1.2s ease' }} />
       <T x={30} y={84} t="liviano" c="#9cc8ec" s={9} /><T x={30} y={214} t="profundo" c="#9cc8ec" s={9} />
-      <text x="350" y="40" textAnchor="middle" fontSize="28">{i === 3 ? '☀️' : '🌙'}</text>
+      <Icono e={String(i === 3 ? '☀️' : '🌙')} x={350} y={40} s={28} />
       <T x={200} y={268} t={['Al acostarse: el sueño empieza liviano', 'Sueño profundo: se suelta la hormona del crecimiento y el cuerpo se repara', 'Sueño REM: se sueña y el cerebro ordena lo aprendido', 'Al despertar descansado: atento y de buen ánimo'][i]} c={i === 3 ? TINTA : '#fff'} s={11} />
       <T x={200} y={288} t="los ciclos se repiten 4 o 5 veces cada noche" c={i === 3 ? '#666' : '#cfd8e8'} s={9} peso={600} />
     </svg>

@@ -2,6 +2,7 @@
 // traducción, regulación y procesamiento del ARN.
 import { COLOR_BASE } from './EscenasAdn.tsx'
 import { AMINOACIDOS, traducir } from '../../lib/codigoGenetico.ts'
+import { Icono, conIcono } from './Iconos.tsx'
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
 const ver = (si: boolean, mover = 'none', quieto = 'none') => ({ transition: suave, opacity: si ? 1 : 0, transform: si ? mover : quieto })
@@ -19,7 +20,7 @@ const AA_COLOR: Record<string, string> = { M: VERDE, F: '#e0a020', G: '#5f87c2',
 const ANTI: Record<string, string> = { A: 'U', U: 'A', G: 'C', C: 'G' }
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 function Letra({ x, y, w, h, b, op = 1 }: { x: number; y: number; w: number; h: number; b: string; op?: number }) {
   return (
@@ -84,7 +85,7 @@ export function EscenaDogma({ fase }: { fase: string }) {
         {[['🧪', 'Enzimas', 'aceleran reacciones'], ['💪', 'Músculo', 'actina y miosina'], ['🩸', 'Hemoglobina', 'lleva oxígeno'], ['🛡️', 'Anticuerpos', 'defienden']].map(([ic, t, s], k) => (
           <g key={t}>
             <rect x={20 + k * 92} y="96" width="84" height="120" rx="12" fill="#fff" stroke="#d9c9d9" strokeWidth="2" />
-            <text x={62 + k * 92} y="140" textAnchor="middle" fontSize="26">{ic}</text>
+            <Icono e={String(ic)} x={62 + k * 92} y={140} s={26} />
             <Texto x={62 + k * 92} y={172} t={t} s={11} />
             <Texto x={62 + k * 92} y={190} t={s} s={9} peso={600} />
           </g>

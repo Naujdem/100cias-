@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas del área 6, tema 2 (Nutrición y digestión).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease, fill 0.8s ease, stroke 0.8s ease'
@@ -9,7 +10,7 @@ const VERDE = '#3f9a5a'
 const FONDO = '#f3f0ea'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -169,7 +170,7 @@ export function EscenaDigAnimales({ fase }: { fase: string }) {
     <svg viewBox="0 0 400 300" role="img" aria-label={LEMA[f]} className="h-full w-full">
       <rect x="-1500" y="-1500" width="3400" height="3300" fill={FONDO} />
       <T x={200} y={36} t={LEMA[f]} c={AZUL} s={15} />
-      <text x="60" y="95" textAnchor="middle" fontSize="40">{f === 'vaca' ? '🐄' : f === 'gallina' ? '🐔' : '🧍'}</text>
+      <Icono e={String(f === 'vaca' ? '🐄' : f === 'gallina' ? '🐔' : '🧍')} x={60} y={95} s={40} />
       {ANIM.map((a) => (
         <g key={a} style={{ transition: suave, opacity: a === f ? 1 : 0 }}>
           {CAMARAS[a].map((k) => (

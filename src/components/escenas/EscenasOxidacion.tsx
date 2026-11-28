@@ -1,3 +1,4 @@
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 3, tema 1: estados de oxidación.
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -10,7 +11,7 @@ const ROJO = '#c43c3c'
 const VERDE = '#4f8a3c'
 
 function T({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 /** átomo con su estado de oxidación en una etiqueta */
 function Atomo({ x, y, r, sim, color, ox, verOx }: { x: number; y: number; r: number; sim: string; color: string; ox: string; verOx: boolean }) {

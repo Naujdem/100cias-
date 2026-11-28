@@ -1,5 +1,6 @@
 // Escenas vivas de Química orgánica, tema 4: alquenos y alquinos.
 import { Molecula, construir, cadena, MOLS, Lienzo, T, ver, idx, suave, ROJO, AZUL, VERDE, TINTA } from './Molecula.tsx'
+import { Icono } from './Iconos.tsx'
 
 const CO = ['fruta', 'soldadura', 'carburo']
 
@@ -9,8 +10,8 @@ export function EscenaAlqCotidiano({ fase }: { fase: string }) {
     <Lienzo etiqueta={`Etileno y acetileno: ${fase}`}>
       <g style={ver(i === 0)}>
         <path d="M60 210 h170 l-15 -100 h-140 z" fill="#d9c49a" stroke={TINTA} strokeWidth="2" />
-        <text x="110" y="185" fontSize="44" textAnchor="middle">🍌</text>
-        <text x="175" y="185" fontSize="44" textAnchor="middle">🥑</text>
+        <Icono e="🍌" x={110} y={185} s={44} />
+        <Icono e="🥑" x={175} y={185} s={44} />
         {[0, 1, 2].map((k) => <circle key={k} cx={130 + k * 10} cy={140 - k * 6} r="4" fill={VERDE}><animate attributeName="cx" values={`${125 + k * 8};${165 + k * 5}`} dur="2s" repeatCount="indefinite" /></circle>)}
         <Molecula mol={MOLS.eteno(280, 150)} s={0.9} />
         <T x={300} y={200} t="etileno C₂H₄" s={12} c={VERDE} />

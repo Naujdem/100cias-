@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { conIcono } from './Iconos.tsx'
 // Escenas vivas del tema 2 del área 2 (ADN, genes y cromosomas): zoom del cuerpo a las bases, nucleótido,
 // ADN y ARN, empaquetamiento en cromosomas y gen, alelo y genoma.
 
@@ -15,7 +16,7 @@ export const COLOR_BASE: Record<string, string> = { A: '#3f9a5a', T: '#d0453a', 
 const PAREJA: Record<string, string> = { A: 'T', T: 'A', G: 'C', C: 'G' }
 
 function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{tt}</text>)
 }
 
 /** Una base como rectángulo con su letra. Las purinas (A, G) son más largas que las pirimidinas (T, C, U). */

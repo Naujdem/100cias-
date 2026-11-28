@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Icono, conIcono } from './Iconos.tsx'
 // Escenas vivas de Química, área 1, tema 6 (Separación de mezclas).
 // Una sola escena con todos los métodos; cada lámina usa solo las fases que le tocan.
 
@@ -9,7 +10,7 @@ const ROJO = '#c43c3c'
 const CAFE = '#6b4226'
 
 function T({ x, y, t, c = TINTA, s = 11, peso = 800 }: { x: number; y: number; t: string; c?: string; s?: number; peso?: number }) {
-  return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{t}</text>
+  return conIcono(t, x, y, s, (tt, xx) => <text x={xx} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c} stroke="#fff" strokeWidth="3" paintOrder="stroke">{tt}</text>)
 }
 function Ver({ si, children }: { si: boolean; children: ReactNode }) {
   return <g style={{ transition: suave, opacity: si ? 1 : 0 }}>{children}</g>
@@ -70,13 +71,13 @@ export function EscenaSepararMezclas({ fase }: { fase: string }) {
         <path d="M 140 170 Q 200 220 260 170 Z" fill="#fff" stroke="#888" strokeWidth="2" />
         {[175, 195, 215, 230].map((x) => <rect key={x} x={x} y={182} width="6" height="6" fill="#fff" stroke="#aaa" />)}
         {[170, 200, 230].map((x) => <path key={x} d={`M ${x} 150 q 6 -15 0 -30 q -6 -15 0 -30`} stroke="#9ab" strokeWidth="3" fill="none" />)}
-        <text x="200" y="255" textAnchor="middle" fontSize="34">🔥</text>
+        <Icono e="🔥" x={200} y={255} s={34} />
         <T x={300} y={100} t="el agua se va como vapor" c={AZUL} s={10} /><T x={310} y={190} t="queda la sal" s={10} />
       </Ver>
       {/* alambique simple */}
       <Ver si={es('destilacion')}>
         <circle cx="110" cy="190" r="40" fill="#f5efc8" stroke="#888" strokeWidth="2" />
-        <text x="110" y="270" textAnchor="middle" fontSize="28">🔥</text>
+        <Icono e="🔥" x={110} y={270} s={28} />
         <path d="M 110 150 V 120 L 290 170" stroke="#888" strokeWidth="8" fill="none" />
         <path d="M 180 130 L 270 155" stroke="#7fb3e0" strokeWidth="18" opacity="0.5" />
         <path d="M 290 170 V 200" stroke="#888" strokeWidth="4" />
