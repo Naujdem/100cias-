@@ -1,3 +1,4 @@
+import { Icono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 8 (Territorio y saberes). Contenido general: cada docente lo completa con los
 // saberes de la comunidad de su colegio.
 
@@ -27,9 +28,9 @@ export function EscenaTerritorio({ fase }: { fase: string }) {
       <path d="M -10 200 L 80 110 L 150 160 L 230 80 L 320 150 L 410 120 V 310 H -10 Z" fill="#9ab07a" />
       <rect x="-10" y="250" width="420" height="60" fill={TIERRA} />
       <g style={ver(i >= 1)}><path d="M 230 80 C 220 140, 160 180, 170 250 S 120 290, 100 310" fill="none" stroke="#7fb0d8" strokeWidth="8" strokeLinecap="round" /></g>
-      <g style={ver(i >= 2)}>{[['🌳', 70, 190], ['🦜', 300, 120], ['🌽', 260, 230], ['🐟', 160, 250], ['🐝', 320, 200]].map(([e, x, y]) => <text key={e as string} x={x as number} y={y as number} textAnchor="middle" fontSize="24">{e}</text>)}</g>
-      <g style={ver(i >= 3)}><text x="220" y="236" textAnchor="middle" fontSize="28">🏡</text><text x="110" y="232" textAnchor="middle" fontSize="24">👩‍🌾</text></g>
-      <g style={ver(i === 4)}><text x="40" y="150" fontSize="26">👵</text><path d="M 70 140 q 40 -40 100 -30" fill="none" stroke={MOR} strokeWidth="2.5" strokeDasharray="5 4" /><Texto x={190} y={104} t="historias, nombres, saberes" c={MOR} s={11} /></g>
+      <g style={ver(i >= 2)}>{[['🌳', 70, 190], ['🦜', 300, 120], ['🌽', 260, 230], ['🐟', 160, 250], ['🐝', 320, 200]].map(([e, x, y]) => <Icono key={e as string} e={e as string} x={x as number} y={y as number} s={24} />)}</g>
+      <g style={ver(i >= 3)}><Icono e="🏡" x={220} y={236} s={28} /><Icono e="👩‍🌾" x={110} y={232} s={24} /></g>
+      <g style={ver(i === 4)}><Icono e="👵" x={40 + 13} y={150} s={26} /><path d="M 70 140 q 40 -40 100 -30" fill="none" stroke={MOR} strokeWidth="2.5" strokeDasharray="5 4" /><Texto x={190} y={104} t="historias, nombres, saberes" c={MOR} s={11} /></g>
       <rect x="10" y="10" width="380" height="48" rx="10" fill="#fff" opacity="0.92" />
       <Texto x={200} y={32} t={['El territorio empieza con la tierra…', '…el agua que lo recorre…', '…los seres vivos que lo habitan…', '…las personas que lo trabajan y cuidan…', '…y la memoria: lo que se sabe de él desde hace generaciones'][i]} s={11} />
       <Texto x={200} y={50} t={i === 4 ? 'Territorio = lugar + relaciones + memoria' : ''} c={MOR} s={11} />
@@ -60,15 +61,15 @@ export function EscenaCalendario({ fase }: { fase: string }) {
           <g key={k}>
             <path d={`M ${p(40, a0)} L ${p(r, a0)} A ${r} ${r} 0 0 1 ${p(r, a1)} L ${p(40, a1)} A 40 40 0 0 0 ${p(40, a0)} Z`} fill={color} stroke="#fff" strokeWidth="2" style={{ transition: 'fill 0.8s' }} />
             <text x={cx + (r + 14) * Math.cos(am)} y={cy + (r + 14) * Math.sin(am) + 4} textAnchor="middle" fontSize="11" fontWeight="800" fill={TINTA}>{m}</text>
-            {i >= 2 && (k === 2 || k === 8) && <text x={cx + 66 * Math.cos(am)} y={cy + 66 * Math.sin(am) + 7} textAnchor="middle" fontSize="18">🌱</text>}
-            {i >= 2 && (k === 6 || k === 11) && <text x={cx + 66 * Math.cos(am)} y={cy + 66 * Math.sin(am) + 7} textAnchor="middle" fontSize="18">🌽</text>}
+            {i >= 2 && (k === 2 || k === 8) && <Icono e="🌱" x={cx + 66 * Math.cos(am)} y={cy + 66 * Math.sin(am) + 7} s={18} />}
+            {i >= 2 && (k === 6 || k === 11) && <Icono e="🌽" x={cx + 66 * Math.cos(am)} y={cy + 66 * Math.sin(am) + 7} s={18} />}
           </g>
         )
       })}
       <Texto x={cx} y={cy + 4} t="año" s={11} />
       <rect x="10" y="10" width="380" height="40" rx="10" fill="#fff" opacity="0.92" />
       <Texto x={200} y={35} t={['El año de una comunidad que vive del campo', 'Temporadas de lluvia (azul) y de verano (amarillo)', 'Se siembra al llegar las lluvias y se cosecha después', 'Señales: floraciones, aves, hormigas, nubes, la luna'][i]} s={12} />
-      <g style={ver(i === 3)}>{['🌸', '🐦', '🐜', '☁️', '🌙'].map((e, k) => <text key={e} x={30} y={90 + k * 38} fontSize="22">{e}</text>)}<Texto x={340} y={150} t="cada comunidad" c={MOR} s={10} /><Texto x={340} y={164} t="tiene las suyas" c={MOR} s={10} /></g>
+      <g style={ver(i === 3)}>{['🌸', '🐦', '🐜', '☁️', '🌙'].map((e, k) => <Icono key={e} e={e as string} x={30 + 11} y={90 + k * 38} s={22} />)}<Texto x={340} y={150} t="cada comunidad" c={MOR} s={10} /><Texto x={340} y={164} t="tiene las suyas" c={MOR} s={10} /></g>
       <Texto x={200} y={290} t="(ejemplo general; las fechas cambian según la región)" s={9} peso={600} />
     </svg>
   )
@@ -86,8 +87,8 @@ export function EscenaPolicultivo({ fase }: { fase: string }) {
     <svg viewBox="0 0 400 300" role="img" aria-label={`Policultivo: ${fase}`} className="h-full w-full">
       {fondo('#f2f5ee')}
       <rect x="20" y="90" width="360" height="170" rx="10" fill="#c9a87a" />
-      <g style={ver(i === 0)}>{mono.map(([x, y], k) => <text key={k} x={x} y={y + 20} textAnchor="middle" fontSize="24">🌽</text>)}</g>
-      <g style={ver(i >= 1)}>{poli.map((e, k) => <text key={k} x={60 + (k % 6) * 56} y={145 + Math.floor(k / 6) * 70} textAnchor="middle" fontSize="30">{e}</text>)}</g>
+      <g style={ver(i === 0)}>{mono.map(([x, y], k) => <Icono key={k} e="🌽" x={x} y={y + 20} s={24} />)}</g>
+      <g style={ver(i >= 1)}>{poli.map((e, k) => <Icono key={k} e={e as string} x={60 + (k % 6) * 56} y={145 + Math.floor(k / 6) * 70} s={30} />)}</g>
       <rect x="10" y="10" width="380" height="64" rx="10" fill="#fff" opacity="0.92" />
       <g style={ver(i === 0)}><Texto x={200} y={36} t="Monocultivo: una sola especie en todo el terreno" s={12} /><Texto x={200} y={56} t="una plaga encuentra comida de sobra" s={11} peso={600} /></g>
       <g style={ver(i === 1)}><Texto x={200} y={34} t="Policultivo: muchas especies juntas" c={VERDE} s={12} /><Texto x={200} y={52} t="la chagra amazónica, el tul nasa," s={11} peso={600} /><Texto x={200} y={66} t="la huerta campesina" s={11} peso={600} /></g>
@@ -107,11 +108,11 @@ export function EscenaDialogo({ fase }: { fase: string }) {
       {fondo('#f4f1ea')}
       <g style={ver(i <= 1)}>
         <circle cx="110" cy="140" r="70" fill="#e6eef8" stroke={AZUL} strokeWidth="3" />
-        <text x="110" y="132" textAnchor="middle" fontSize="34">🔬</text>
+        <Icono e="🔬" x={110} y={132} s={34} />
         <Texto x={110} y={168} t="ciencia" c={AZUL} s={13} />
         <Texto x={110} y={184} t="mide, experimenta" s={9} peso={600} />
         <circle cx="290" cy="140" r="70" fill="#f2ead8" stroke={TIERRA} strokeWidth="3" />
-        <text x="290" y="132" textAnchor="middle" fontSize="34">👵</text>
+        <Icono e="👵" x={290} y={132} s={34} />
         <Texto x={290} y={168} t="saberes" c={TIERRA} s={13} />
         <Texto x={290} y={184} t="observa por generaciones" s={9} peso={600} />
       </g>
@@ -122,7 +123,7 @@ export function EscenaDialogo({ fase }: { fase: string }) {
       <g style={ver(i === 2)}>
         <Texto x={200} y={36} t="Investigar con respeto" c={MOR} s={13} />
         {[['🙏', 'pedir permiso'], ['👂', 'escuchar a los mayores'], ['✍️', 'reconocer quién lo enseñó'], ['🔁', 'devolver lo aprendido']].map(([ic, t], k) => (
-          <g key={t}><rect x="60" y={56 + k * 52} width="280" height="44" rx="10" fill="#fff" stroke="#ddd" strokeWidth="2" /><text x="84" y={85 + k * 52} textAnchor="middle" fontSize="22">{ic}</text><text x="108" y={83 + k * 52} fontSize="13" fontWeight="800" fill={TINTA}>{t}</text></g>
+          <g key={t}><rect x="60" y={56 + k * 52} width="280" height="44" rx="10" fill="#fff" stroke="#ddd" strokeWidth="2" /><Icono e={ic as string} x={84} y={85 + k * 52} s={22} /><text x="108" y={83 + k * 52} fontSize="13" fontWeight="800" fill={TINTA}>{t}</text></g>
         ))}
       </g>
       <g style={ver(i === 0)}><Texto x={200} y={36} t="Dos formas de conocer la naturaleza" s={13} /></g>

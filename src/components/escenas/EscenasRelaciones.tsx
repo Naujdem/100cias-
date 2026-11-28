@@ -1,3 +1,4 @@
+import { Icono } from './Iconos.tsx'
 // Escenas vivas del área 3, tema 4 (Relaciones entre seres vivos).
 
 const suave = 'transform 1.1s cubic-bezier(.45,.05,.25,1), opacity 0.7s ease'
@@ -14,7 +15,7 @@ function Texto({ x, y, t, c = TINTA, s = 12, peso = 800 }: { x: number; y: numbe
   return <text x={x} y={y} textAnchor="middle" fontSize={s} fontWeight={peso} fill={c}>{t}</text>
 }
 function Ic({ x, y, ic, s = 30 }: { x: number; y: number; ic: string; s?: number }) {
-  return <text x={x} y={y + s * 0.35} textAnchor="middle" fontSize={s}>{ic}</text>
+  return <Icono e={ic as string} x={x} y={y + s * 0.35} s={s} />
 }
 function Signo({ x, y, s }: { x: number; y: number; s: '+' | '−' | '0' }) {
   const c = s === '+' ? VERDE : s === '−' ? ROJO : GRIS
