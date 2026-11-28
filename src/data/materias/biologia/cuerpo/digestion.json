@@ -73,12 +73,13 @@
         {
           "titulo": "Tres trabajos",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "⚡", "titulo": "Energía", "texto": "Carbohidratos y grasas: arroz, papa, plátano, aceite." },
-              { "icono": "🧱", "titulo": "Construir", "texto": "Proteínas: huevo, carne, fríjol, leche." },
-              { "icono": "⚙️", "titulo": "Regular", "texto": "Vitaminas y minerales: frutas y verduras." },
-              { "icono": "💧", "titulo": "Agua y fibra", "texto": "El agua es el medio; la fibra ayuda al intestino." }
+            "tipo": "escena",
+            "id": "plato-nutrientes",
+            "fases": [
+              { "id": "energia", "nombre": "Energía", "texto": "Carbohidratos y grasas: arroz, papa, plátano, aceite." },
+              { "id": "construir", "nombre": "Construir", "texto": "Proteínas: huevo, carne, fríjol, leche." },
+              { "id": "regular", "nombre": "Regular", "texto": "Vitaminas y minerales: frutas y verduras." },
+              { "id": "agua-fibra", "nombre": "Agua y fibra", "texto": "El agua es el medio de todo; la fibra ayuda al intestino." }
             ]
           }
         },
@@ -86,9 +87,12 @@
           "titulo": "De grande a pequeño",
           "nivel": "intermedio",
           "visual": {
-            "tipo": "compara",
-            "izq": { "icono": "🍽️", "titulo": "En el plato", "puntos": ["Almidón", "Proteínas", "Grasas"] },
-            "der": { "icono": "🧫", "titulo": "En la sangre", "puntos": ["Glucosa", "Aminoácidos", "Ácidos grasos y glicerol"] }
+            "tipo": "escena",
+            "id": "grande-pequeno",
+            "fases": [
+              { "id": "plato", "nombre": "En el plato", "texto": "Almidón, proteínas y grasas: moléculas grandes." },
+              { "id": "sangre", "nombre": "En la sangre", "texto": "Glucosa, aminoácidos, ácidos grasos y glicerol: piezas que sí pasan." }
+            ]
           }
         }
       ],

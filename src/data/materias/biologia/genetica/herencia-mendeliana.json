@@ -1142,23 +1142,12 @@
         {
           "titulo": "Cada casilla, un cuarto",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🟡",
-                "titulo": "AA",
-                "texto": "1/4"
-              },
-              {
-                "icono": "🟡",
-                "titulo": "Aa",
-                "texto": "1/4 + 1/4 = 1/2"
-              },
-              {
-                "icono": "🟢",
-                "titulo": "aa",
-                "texto": "1/4"
-              }
+            "tipo": "escena",
+            "id": "probabilidad-cruce",
+            "fases": [
+              { "id": "gametos", "nombre": "Gametos", "texto": "Cada padre Aa da A o a con probabilidad ½, como una moneda." },
+              { "id": "cruce", "nombre": "Cruce", "texto": "Cada casilla del cuadro de Punnett vale ¼." },
+              { "id": "resultado", "nombre": "Resultado", "texto": "AA ¼, Aa ½ (¼ + ¼), aa ¼: 3 amarillas por cada verde." }
             ]
           }
         },

@@ -135,13 +135,14 @@
         {
           "titulo": "Murallas del cuerpo",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🧴", "titulo": "Piel", "texto": "Una capa dura y seca que no deja pasar." },
-              { "icono": "👃", "titulo": "Moco y cilios", "texto": "Atrapan y barren; la tos expulsa." },
-              { "icono": "😢", "titulo": "Lágrimas y saliva", "texto": "Lavan y tienen lisozima." },
-              { "icono": "🧪", "titulo": "Ácido del estómago", "texto": "Mata microbios de la comida." },
-              { "icono": "🦠", "titulo": "Bacterias buenas", "texto": "Ocupan el lugar de las dañinas." }
+            "tipo": "escena",
+            "id": "barreras-cuerpo",
+            "fases": [
+              { "id": "piel", "nombre": "Piel", "texto": "Una capa dura y seca que no deja pasar." },
+              { "id": "moco", "nombre": "Moco y cilios", "texto": "Atrapan y barren; la tos expulsa." },
+              { "id": "lagrimas", "nombre": "Lágrimas y saliva", "texto": "Lavan y tienen lisozima." },
+              { "id": "estomago", "nombre": "Ácido del estómago", "texto": "Mata los microbios de la comida." },
+              { "id": "bacterias", "nombre": "Bacterias buenas", "texto": "Ocupan el lugar de las dañinas." }
             ]
           }
         },
@@ -461,11 +462,13 @@
         {
           "titulo": "Tres formas de fallar",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              { "icono": "🤧", "titulo": "Exagera", "texto": "Alergias: polen, polvo, maní." },
-              { "icono": "🎯", "titulo": "Se equivoca de blanco", "texto": "Autoinmunes: ataca al propio cuerpo." },
-              { "icono": "🪫", "titulo": "Queda débil", "texto": "Inmunodeficiencias, como por el VIH." }
+            "tipo": "escena",
+            "id": "fallas-inmune",
+            "fases": [
+              { "id": "normal", "nombre": "Normal", "texto": "Las defensas atacan al microbio y dejan tranquilas las células propias." },
+              { "id": "exagera", "nombre": "Exagera", "texto": "Alergias: atacan algo inofensivo como polen, polvo o maní." },
+              { "id": "equivoca", "nombre": "Se equivoca de blanco", "texto": "Autoinmunes: atacan al propio cuerpo." },
+              { "id": "debil", "nombre": "Queda débil", "texto": "Inmunodeficiencias, como por el VIH: los microbios se multiplican." }
             ]
           }
         },
