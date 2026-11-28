@@ -573,25 +573,12 @@
         {
           "titulo": "Sal neutra o sal ácida",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "🧂",
-              "titulo": "Sal neutra",
-              "puntos": [
-                "Na₂CO₃",
-                "El ácido perdió todos sus H",
-                "carbonato de sodio"
-              ]
-            },
-            "der": {
-              "icono": "🧁",
-              "titulo": "Sal ácida",
-              "puntos": [
-                "NaHCO₃",
-                "Conserva un H",
-                "bicarbonato de sodio"
-              ]
-            }
+            "tipo": "escena",
+            "id": "sal-acida",
+            "fases": [
+              { "id": "neutra", "nombre": "Sal neutra", "texto": "Na₂CO₃: el ácido perdió todos sus H (carbonato de sodio)." },
+              { "id": "acida", "nombre": "Sal ácida", "texto": "NaHCO₃: conserva un H (bicarbonato de sodio)." }
+            ]
           }
         }
       ],

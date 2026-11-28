@@ -414,23 +414,12 @@
         {
           "titulo": "Las tres leyes",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "💉",
-                "titulo": "Boyle (T fija)",
-                "texto": "P₁V₁ = P₂V₂"
-              },
-              {
-                "icono": "🎈",
-                "titulo": "Charles (P fija)",
-                "texto": "V₁/T₁ = V₂/T₂"
-              },
-              {
-                "icono": "🍲",
-                "titulo": "Gay-Lussac (V fijo)",
-                "texto": "P₁/T₁ = P₂/T₂"
-              }
+            "tipo": "escena",
+            "id": "tres-leyes-gases",
+            "fases": [
+              { "id": "boyle", "nombre": "Boyle (T fija)", "texto": "P₁V₁ = P₂V₂." },
+              { "id": "charles", "nombre": "Charles (P fija)", "texto": "V₁/T₁ = V₂/T₂." },
+              { "id": "gay-lussac", "nombre": "Gay-Lussac (V fijo)", "texto": "P₁/T₁ = P₂/T₂." }
             ]
           }
         },

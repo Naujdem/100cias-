@@ -428,25 +428,12 @@
         {
           "titulo": "Lo calculado y lo real",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "📐",
-              "titulo": "Rendimiento teórico",
-              "puntos": [
-                "Sale de la estequiometría",
-                "Es el máximo posible",
-                "50 g"
-              ]
-            },
-            "der": {
-              "icono": "⚖️",
-              "titulo": "Rendimiento real",
-              "puntos": [
-                "Se mide en el laboratorio",
-                "Casi siempre menor",
-                "40 g → 80 %"
-              ]
-            }
+            "tipo": "escena",
+            "id": "rendimiento",
+            "fases": [
+              { "id": "teorico", "nombre": "Rendimiento teórico", "texto": "Sale de la estequiometría: es el máximo posible, 50 g." },
+              { "id": "real", "nombre": "Rendimiento real", "texto": "Se mide en el laboratorio y casi siempre es menor: 40 g → 80 %." }
+            ]
           }
         },
         {

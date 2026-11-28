@@ -422,28 +422,13 @@
         {
           "titulo": "El alto horno en cuatro pasos",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "1️⃣",
-                "titulo": "Estados",
-                "texto": "Fe +3 → 0; C +2 → +4"
-              },
-              {
-                "icono": "2️⃣",
-                "titulo": "Electrones",
-                "texto": "Fe₂ gana 6; C pierde 2"
-              },
-              {
-                "icono": "3️⃣",
-                "titulo": "Igualar",
-                "texto": "6 = 2 × 3 → 3 CO"
-              },
-              {
-                "icono": "4️⃣",
-                "titulo": "Tanteo y revisar",
-                "texto": "Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂"
-              }
+            "tipo": "escena",
+            "id": "redox-alto-horno",
+            "fases": [
+              { "id": "estados", "nombre": "Estados", "texto": "Fe +3 → 0; C +2 → +4." },
+              { "id": "electrones", "nombre": "Electrones", "texto": "Fe₂ gana 6; cada C pierde 2." },
+              { "id": "igualar", "nombre": "Igualar", "texto": "6 = 2 × 3 → 3 CO." },
+              { "id": "revisar", "nombre": "Tanteo y revisar", "texto": "Fe₂O₃ + 3 CO → 2 Fe + 3 CO₂." }
             ]
           }
         },

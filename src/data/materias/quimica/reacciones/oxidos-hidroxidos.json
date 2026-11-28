@@ -312,23 +312,12 @@
         {
           "titulo": "Un compuesto, tres nombres",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "🔢",
-                "titulo": "Sistemático",
-                "texto": "Fe₂O₃: trióxido de dihierro"
-              },
-              {
-                "icono": "🏛️",
-                "titulo": "Stock",
-                "texto": "Fe₂O₃: óxido de hierro (III)"
-              },
-              {
-                "icono": "📜",
-                "titulo": "Tradicional",
-                "texto": "Fe₂O₃: óxido férrico"
-              }
+            "tipo": "escena",
+            "id": "tres-nombres",
+            "fases": [
+              { "id": "sistematico", "nombre": "Sistemático", "texto": "Fe₂O₃: trióxido de dihierro." },
+              { "id": "stock", "nombre": "Stock", "texto": "Fe₂O₃: óxido de hierro (III)." },
+              { "id": "tradicional", "nombre": "Tradicional", "texto": "Fe₂O₃: óxido férrico." }
             ]
           }
         },
@@ -609,25 +598,12 @@
         {
           "titulo": "Óxido o peróxido",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "💧",
-              "titulo": "Óxido",
-              "puntos": [
-                "H₂O, Na₂O",
-                "Oxígeno −2",
-                "Se simplifica"
-              ]
-            },
-            "der": {
-              "icono": "🫧",
-              "titulo": "Peróxido",
-              "puntos": [
-                "H₂O₂, Na₂O₂",
-                "O–O: cada uno −1",
-                "No se simplifica"
-              ]
-            }
+            "tipo": "escena",
+            "id": "oxido-peroxido",
+            "fases": [
+              { "id": "oxido", "nombre": "Óxido", "texto": "H₂O, Na₂O: oxígeno −2; se simplifica." },
+              { "id": "peroxido", "nombre": "Peróxido", "texto": "H₂O₂, Na₂O₂: O–O, cada uno −1; no se simplifica." }
+            ]
           },
           "atajo": {
             "texto": "Más sobre las excepciones",

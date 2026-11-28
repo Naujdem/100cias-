@@ -587,25 +587,12 @@
         {
           "titulo": "¿Da o quita calor?",
           "visual": {
-            "tipo": "compara",
-            "izq": {
-              "icono": "🔥",
-              "titulo": "Exotérmica",
-              "puntos": [
-                "Libera energía",
-                "Combustión, respiración",
-                "Cal viva + agua"
-              ]
-            },
-            "der": {
-              "icono": "❄️",
-              "titulo": "Endotérmica",
-              "puntos": [
-                "Absorbe energía",
-                "Fotosíntesis (luz)",
-                "Calcinar la caliza, cocinar"
-              ]
-            }
+            "tipo": "escena",
+            "id": "exo-endo",
+            "fases": [
+              { "id": "exotermica", "nombre": "Exotérmica", "texto": "Libera energía: combustión, respiración, cal viva + agua." },
+              { "id": "endotermica", "nombre": "Endotérmica", "texto": "Absorbe energía: fotosíntesis (luz), calcinar la caliza, cocinar." }
+            ]
           },
           "atajo": {
             "texto": "Más sobre la fotosíntesis",

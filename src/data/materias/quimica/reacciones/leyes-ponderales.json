@@ -429,23 +429,12 @@
         {
           "titulo": "Un triángulo de masas",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "💧",
-                "titulo": "H₂O",
-                "texto": "1 g de H con 8 g de O"
-              },
-              {
-                "icono": "🔥",
-                "titulo": "CH₄",
-                "texto": "1 g de H con 3 g de C"
-              },
-              {
-                "icono": "💨",
-                "titulo": "CO₂",
-                "texto": "3 g de C con 8 g de O"
-              }
+            "tipo": "escena",
+            "id": "triangulo-richter",
+            "fases": [
+              { "id": "h2o", "nombre": "H₂O", "texto": "1 g de H con 8 g de O." },
+              { "id": "ch4", "nombre": "CH₄", "texto": "1 g de H con 3 g de C." },
+              { "id": "co2", "nombre": "CO₂", "texto": "3 g de C con 8 g de O: la proporción que predicen los otros dos." }
             ]
           }
         },

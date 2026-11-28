@@ -188,23 +188,12 @@
         {
           "titulo": "Tres porcentajes",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "⚖️",
-                "titulo": "% m/m",
-                "texto": "Gramos en 100 g: abono, oro de 18 quilates."
-              },
-              {
-                "icono": "🧪",
-                "titulo": "% V/V",
-                "texto": "mL en 100 mL: alcohol al 70 %."
-              },
-              {
-                "icono": "💧",
-                "titulo": "% m/V",
-                "texto": "Gramos en 100 mL: suero al 0,9 %."
-              }
+            "tipo": "escena",
+            "id": "tres-porcentajes",
+            "fases": [
+              { "id": "mm", "nombre": "% m/m", "texto": "Gramos en 100 g: abono, oro de 18 quilates." },
+              { "id": "vv", "nombre": "% V/V", "texto": "mL en 100 mL: alcohol al 70 %." },
+              { "id": "mv", "nombre": "% m/V", "texto": "Gramos en 100 mL: suero al 0,9 %." }
             ]
           }
         },
@@ -634,28 +623,13 @@
         {
           "titulo": "Equivalentes",
           "visual": {
-            "tipo": "tarjetas",
-            "items": [
-              {
-                "icono": "⚗️",
-                "titulo": "HCl",
-                "texto": "1 H⁺: 1 M = 1 N."
-              },
-              {
-                "icono": "🧪",
-                "titulo": "H₂SO₄",
-                "texto": "2 H⁺: 1 M = 2 N."
-              },
-              {
-                "icono": "🧴",
-                "titulo": "NaOH",
-                "texto": "1 OH⁻: 1 M = 1 N."
-              },
-              {
-                "icono": "🪨",
-                "titulo": "Ca(OH)₂",
-                "texto": "2 OH⁻: 1 M = 2 N."
-              }
+            "tipo": "escena",
+            "id": "equivalentes",
+            "fases": [
+              { "id": "hcl", "nombre": "HCl", "texto": "1 H⁺: 1 M = 1 N." },
+              { "id": "h2so4", "nombre": "H₂SO₄", "texto": "2 H⁺: 1 M = 2 N." },
+              { "id": "naoh", "nombre": "NaOH", "texto": "1 OH⁻: 1 M = 1 N." },
+              { "id": "caoh2", "nombre": "Ca(OH)₂", "texto": "2 OH⁻: 1 M = 2 N." }
             ]
           }
         },
